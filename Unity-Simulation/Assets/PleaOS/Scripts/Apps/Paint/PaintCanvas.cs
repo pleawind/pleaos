@@ -9,7 +9,7 @@ namespace PleaOS
     /// texture has one pixel per canvas unit, so the brush stays round at any size.
     /// </summary>
     [RequireComponent(typeof(RawImage))]
-    public class PaintCanvas : MonoBehaviour, IPointerDownHandler, IDragHandler
+    public class PaintCanvas : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IRestartReset
     {
         [Header("Brush Settings")]
         [SerializeField] private Color brushColor = Color.black;
@@ -20,6 +20,9 @@ namespace PleaOS
         private Texture2D drawableTexture;
         private RectTransform rectTransform;
         private Vector2? lastPixelPos = null;
+        // The brush as set in the scene: what a restart goes back to.
+        private Color startColor;
+        private int startSize;
 
         // The texture only grows. The area shows its top-left part, viewWidth by viewHeight.
         private int textureWidth;
@@ -39,6 +42,8 @@ namespace PleaOS
         {
             rawImage = GetComponent<RawImage>();
             rectTransform = GetComponent<RectTransform>();
+            startColor = brushColor;
+            startSize = brushSize;
 
             FitTexture();
         }
@@ -97,6 +102,20 @@ namespace PleaOS
             rawImage.uvRect = new Rect(0f, 1f - (float)h / textureHeight, (float)w / textureWidth, (float)h / textureHeight);
         }
 
+        /// <summary>
+        /// The computer restarted: the drawing is gone, as nothing was saved, and Paint is as it
+        /// first opens: the brush, its colour and size as set in the scene. The toolbar shows it
+        /// when the window next opens.
+        /// </summary>
+        public void ResetOnRestart()
+        {
+            if (drawableTexture == null) return; // never opened: already as it starts
+            Erasing = false;
+            brushColor = startColor;
+            brushSize = startSize;
+            ClearCanvas();
+        }
+
         public void ClearCanvas()
         {
             Color[] pixels = new Color[textureWidth * textureHeight];
@@ -116,7 +135,6 @@ namespace PleaOS
             if (window != null) window.BringToFront();
 
             if (eventData.button != PointerEventData.InputButton.Left) return;
-
             if (GetPixelCoord(eventData, out Vector2 pixelPos))
             {
                 DrawCircle((int)pixelPos.x, (int)pixelPos.y, brushSize, InkColor);
@@ -125,11 +143,23 @@ namespace PleaOS
             }
         }
 
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+            lastPixelPos = null;
+        }
+
         public void OnDrag(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
 
-            if (GetPixelCoord(eventData, out Vector2 pixelPos))
+            // Off the canvas nothing is drawn, and coming back in starts a new stroke instead of a
+            // line along the edge from where it left.
+            if (!GetPixelCoord(eventData, out Vector2 pixelPos))
+            {
+                lastPixelPos = null;
+                return;
+            }
             {
                 if (lastPixelPos.HasValue)
                 {
@@ -154,6 +184,9 @@ namespace PleaOS
             }
 
             Rect rect = rectTransform.rect;
+            // Outside the canvas (dragged off it, or over another window): no pixel at all, rather than
+            // one clamped onto the edge.
+            if (!rect.Contains(localPoint)) return false;
             float normalizedX = Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x);
             float normalizedY = Mathf.InverseLerp(rect.yMin, rect.yMax, localPoint.y);
 

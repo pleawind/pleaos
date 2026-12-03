@@ -20,25 +20,37 @@ The first import downloads the packages and builds the `Library` folder, so it t
 ## Features
 
 ### Login screen
-- Shown whenever the OS starts or the player logs off
+- Shown whenever the OS starts or the computer is locked; the lock slides in and out from the right
 - `Enter` logs in, `Esc` leaves the computer screen
-- Leaving the screen raises an `onExitScreen` Unity event that the host game can listen to
+- Leaving the screen raises an `onExitScreen` Unity event that the host can listen to
 
 ### Window system
 - Open, close, minimize, and maximize/restore windows
-- Drag windows by the title bar (disabled while maximized); resize from the corner within size limits
+- Drag windows by the title bar, resize from the corner, snap to the left or right half or to the full screen
 - Clicking a window brings it to the front; windows can be set to open maximized
 
 ### Taskbar and start menu
 - One button per open window, with Windows-style click behavior: restore, bring to front, or minimize
-- Start menu with apps, lock and log off; menus rise and fade in like XP's
+- Start menu with apps and lock; the PleaOS logo on the Start button spins while the menu is open
 - Desktop icons open apps on double-click
 
 ### System tray
 - **Sound menu:** volume slider and mute, saved between sessions
-- **Network:** signal bars (0–3) with a network menu and "Connection Lost" / "Weak Signal" balloons
-- **Notifications:** balloons over the tray and an unread count on the bell
-- **Timer:** counts up in the tray's time slot
+- **Network:** signal bars (0–3) with a network menu and "Connection Lost" / "Weak Signal" / "Connection Established" balloons
+- **Notifications:** stacked balloons over the tray and an unread count on the bell
+- **PleaGuard:** the antivirus shield; opens the PleaGuard window
+- **Clock:** the computer's own time
+
+### Power
+- The power can be cut and restored: the screen goes black and silent, then the computer starts again with a restart screen and the lock screen
+- Open windows are kept; after the next login a note says a power cut was detected
+
+### Language
+- English and Turkish. Scene texts are translated by `OsTranslator`, code texts through `Lang.T` / `Lang.F`
+- Translations live in `Resources/Lang/tr/pleaos.txt` (`English => Türkçe`, one per line); the choice is saved between sessions
+
+### Cursor
+- PleaOS draws its own cursor: a click on the screen takes the mouse, `Esc` gives it back
 
 ### System sounds
 - `SystemSoundManager` plays click, error, warning and notification sounds at the system volume
@@ -50,7 +62,10 @@ The first import downloads the packages and builds the `Library` folder, so it t
 | Minesweeper | 9×9 grid with 10 mines, safe first click, flags, mine counter, timer, win/lose states. Empty areas open with a BFS flood fill. |
 | Paint | Pixel canvas with a round brush, eraser and brush sizes; fast strokes are joined with Bresenham's line algorithm. |
 | Notepad | Plain text editing. |
-| Terminal | Throws a fake DOS-style crash screen that gets angrier the more keys you press. |
+| Terminal | A command console: `help`, `cls`, `echo`, `ver`, `pleaver`, `time`, `exit`; the arrow keys bring back earlier commands. New commands are added with `Terminal.Register`. |
+| PleaGuard | The antivirus window: shows that the computer is protected. |
+| About PleaOS | Version and license box, opened from the terminal with `pleaver`. |
+| Tutorial | Opens after the first login and walks through windows, the start menu and taskbar, notifications and the terminal, with arrows pointing at the screen. Reopen it from the start menu. |
 | This PC | Planned. |
 
 ## Project structure
@@ -62,12 +77,12 @@ Unity-Simulation/
 │   │   ├── Art/               # Wallpapers and icons (sources in Art/SOURCES.md)
 │   │   ├── Sounds/            # System sounds (CC0)
 │   │   ├── Prefabs/           # Taskbar item, Minesweeper cell
-│   │   ├── Resources/         # Prefabs loaded at runtime
+│   │   ├── Resources/         # Prefabs loaded at runtime, Lang/tr/pleaos.txt
 │   │   ├── SampleScene.unity  # The full desktop
 │   │   ├── Editor/            # Tools > PleaOS > Test
 │   │   └── Scripts/
-│   │       ├── Core/          # Window, taskbar, desktop icons, menus, tray, notifications, sound
-│   │       └── Apps/          # Minesweeper, Paint, Terminal
+│   │       ├── Core/          # Window, taskbar, menus, tray, notifications, sound, power, language, cursor
+│   │       └── Apps/          # Minesweeper, Paint, Terminal, Antivirus, Tutorial
 │   ├── Settings/              # URP render settings
 │   └── TextMesh Pro/          # TextMeshPro fonts and shaders
 ├── Packages/
@@ -78,25 +93,29 @@ All code is in the `PleaOS` namespace and the `PleaOS` assembly (`PleaOS.Editor`
 
 ## Connecting a host game
 
-PleaOS doesn't depend on any game code. A game that shows it on a screen talks to it through a few entry points:
+PleaOS doesn't depend on any host code. A game that shows it on a screen talks to it through a few entry points:
 
 | What | How |
 | --- | --- |
 | Player leaves the screen | Hook a method to **On Exit Screen** on `LoginScreenController` in the Inspector |
 | Set the network signal | `Signal.Set(bars, online)`, 0–3 bars; without a call it stays full and online |
 | Show a notification | `Notifications.Post(new Notification(title, message))` |
-| Start the tray timer | `TrayTimer.StartTimer(seconds)`; `TrayTimer.Finished` fires when it ends |
+| Cut or restore the power | `OsPower.Cut = true` / `false` |
+| Only take input while the player is at the screen | `OsInput.Here = () => ...` |
+| Set the OS volume from the host (e.g. distance) | `OsInput.Loudness = () => 0..1` |
+| Change the language | `Lang.Set("en")` / `Lang.Set("tr")` |
 
 ## Adding an app
 
 1. Build the app's window in `SampleScene` as a UI object under `Screen/Area_Windows` and give it a `Window` component. The taskbar picks it up on its own.
 2. Add a desktop icon (`DesktopIcon`) and/or a start menu entry that opens the window.
 3. Put its scripts in `Scripts/Apps/<AppName>/`.
-4. If it uses new art or sounds, add a row to `Art/SOURCES.md`.
+4. Put English texts in the scene or in `Lang.T(...)`, and add their Turkish to `Resources/Lang/tr/pleaos.txt`.
+5. If it uses new art or sounds, add a row to `Art/SOURCES.md`.
 
 ## Testing
 
-`Tools > PleaOS > Test` (play mode only) posts test notifications, switches the signal between 0–3 bars, and starts or stops the timer.
+`Tools > PleaOS > Test` switches the language, and in play mode posts test notifications and warnings, switches the signal between 0–3 bars, and cuts or restores the power.
 
 ## Credits
 

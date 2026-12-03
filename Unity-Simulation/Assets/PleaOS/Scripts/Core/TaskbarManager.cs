@@ -63,7 +63,7 @@ namespace PleaOS
 
                 // A control inside a window (button, scrollbar, slider, toggle) hands the focus back
                 // to the window, so keys keep reaching its app. Text fields keep it: they are typed
-                // into. Anything else selected keeps it too: a site's app (the confess box) selects
+                // into. Anything else selected keeps it too: an app may select
                 // itself to take the keys.
                 var control = selected != null ? selected.GetComponent<UnityEngine.UI.Selectable>() : null;
                 if (selectedWindow != null && control != null

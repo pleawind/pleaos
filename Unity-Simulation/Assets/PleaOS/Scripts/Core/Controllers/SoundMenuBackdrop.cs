@@ -17,7 +17,7 @@ namespace PleaOS
             // Close sound popup immediately
             if (controller != null)
             {
-                controller.CloseMenu();
+                controller.CloseMenuSlow();
             }
 
             BackdropPassThrough.Forward(eventData, gameObject, controller != null ? controller.transform : null,

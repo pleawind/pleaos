@@ -17,6 +17,11 @@ namespace PleaOS
         [Tooltip("Open() opens maximized. Bringing it back from the taskbar keeps the user's size.")]
         [SerializeField] private bool openMaximized;
 
+        [Tooltip("Every time it opens it is back where the scene put it, however far it was dragged before (a message box: the error window, the power note).")]
+        [SerializeField] private bool openAtHome;
+        private Vector2 home;
+        private bool homeKnown;
+
         [Tooltip("When off the size never changes: no edge snapping, no maximize, no corner resize. It only moves (like the error window).")]
         [SerializeField] private bool resizable = true;
 
@@ -25,7 +30,7 @@ namespace PleaOS
         [Tooltip("When off the window cannot be minimised, from the taskbar or its own button. Only moving it away gets rid of it.")]
         [SerializeField] private bool minimizable = true;
 
-        public bool Minimizable => minimizable;
+        public bool Minimizable { get => minimizable; set => minimizable = value; }
 
         [Tooltip("Runs when the window is closed (not minimised): the app inside starts over next time, e.g. resetting its state.")]
         [SerializeField] private UnityEvent closed = new UnityEvent();
@@ -76,8 +81,15 @@ namespace PleaOS
         public Snap Snapped => snap;
         public bool IsMaximized => snap == Snap.Maximized; // For outside checks
 
-        public string WindowTitle => windowTitle;
-        public Sprite WindowIcon => windowIcon;
+
+        /// <summary>A new icon: on its taskbar button now, if it has one, and on every button it gets from here on.</summary>
+        public void SetIcon(Sprite icon)
+        {
+            if (icon == null || icon == windowIcon) return;
+            windowIcon = icon;
+            var button = GetTaskbar()?.ButtonFor(this);
+            if (button != null && button.TryGetComponent<TaskbarItem>(out var item)) item.SetIcon(icon);
+        }
 
         private Vector2 normalSize;
         private Vector2 normalPosition;
@@ -104,9 +116,14 @@ namespace PleaOS
             }
 
             GetTaskbar();
+            home = rectTransform.anchoredPosition;
+            homeKnown = true;
             SaveNormalState();
             UpdateMaximizeButtonIcon();
         }
+
+        /// <summary>Its button on the taskbar, or null while it has none.</summary>
+        public RectTransform TaskbarButton => GetTaskbar()?.ButtonFor(this);
 
         private TaskbarManager GetTaskbar()
         {
@@ -165,11 +182,16 @@ namespace PleaOS
             return string.IsNullOrEmpty(windowTitle) ? gameObject.name : windowTitle;
         }
 
-        public void Open()
+        /// <summary>Opens it and brings it to the front.</summary>
+        public void Open() => OpenNow();
+
+        /// <summary>Opens it at once.</summary>
+        public void OpenNow()
         {
             bool appears = !gameObject.activeSelf;
             // Opened again while fading out: it fades back in from where it is.
             bool returning = closing;
+            if (appears && openAtHome && homeKnown) rectTransform.anchoredPosition = home;
             float alpha = CurrentAlpha();
             StopFade();
             gameObject.SetActive(true);
@@ -189,7 +211,11 @@ namespace PleaOS
             }
         }
 
-        public void Close()
+        /// <summary>Closes it. The title bar's X.</summary>
+        public void Close() => CloseNow();
+
+        /// <summary>Closes it at once.</summary>
+        public void CloseNow()
         {
             if (closing) return;
 
@@ -251,7 +277,10 @@ namespace PleaOS
         }
 
         /// <summary>Shrinks into its taskbar button and hides; the button brings it back with <see cref="ShowFromTaskbar"/>.</summary>
-        public void Minimize()
+        public void Minimize() => MinimizeNow();
+
+        /// <summary>Minimises it at once.</summary>
+        public void MinimizeNow()
         {
             if (!minimizable || !gameObject.activeSelf) return;
             if (flying != null || closing) return;
@@ -321,7 +350,11 @@ namespace PleaOS
             return true;
         }
 
-        public void ToggleMaximize()
+        /// <summary>Maximises or restores it. The title bar's □.</summary>
+        public void ToggleMaximize() => ToggleMaximizeNow();
+
+        /// <summary>Maximises or restores it at once.</summary>
+        public void ToggleMaximizeNow()
         {
             if (IsMaximized) Restore();
             else SnapTo(Snap.Maximized);

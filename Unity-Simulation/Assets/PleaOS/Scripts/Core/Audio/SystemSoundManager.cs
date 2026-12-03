@@ -4,7 +4,7 @@ namespace PleaOS
 {
     /// <summary>
     /// Manages volume and playback for PleaOS system/UI sounds.
-    /// Strictly isolated from app audio and global AudioListener.
+    /// Kept apart from the apps' own audio and the global AudioListener.
     /// </summary>
     public class SystemSoundManager : MonoBehaviour
     {
@@ -33,8 +33,6 @@ namespace PleaOS
         [SerializeField] private AudioSource audioSource;
 
         [Header("System Audio Clips (Optional Defaults)")]
-        [SerializeField] private AudioClip clickSound;
-        [SerializeField] private AudioClip errorSound;
         [SerializeField] private AudioClip notificationSound;
         [Tooltip("Connection lost and weak signal balloons.")]
         [SerializeField] private AudioClip warningSound;
@@ -123,9 +121,13 @@ namespace PleaOS
             if (audioSource != null)
             {
                 audioSource.volume = EffectiveVolume;
-                audioSource.mute = isMuted;
+                // No power, no sound (OsPower mutes every source; this must not unmute it each frame).
+                audioSource.mute = isMuted || OsState.Starting;
             }
         }
+
+        // A host may change the loudness at any time: followed every frame.
+        private void Update() => UpdateAudioSource();
 
         /// <summary>
         /// Plays a system audio clip at the current system volume level.
@@ -133,6 +135,8 @@ namespace PleaOS
         public void PlaySound(AudioClip clip, float volumeScale = 1.0f)
         {
             if (clip == null || EffectiveVolume <= 0f) return;
+            // Still starting (off, start screen): not a sound until the lock screen.
+            if (OsState.Starting) return;
 
             if (audioSource != null)
             {
@@ -141,24 +145,10 @@ namespace PleaOS
             }
         }
 
-        public void PlayClick() => PlaySound(clickSound);
-        public void PlayError() => PlaySound(errorSound);
         public void PlayNotification() => PlaySound(notificationSound);
         public void PlayWarning() => PlaySound(warningSound);
         public void PlayLogin() => PlaySound(loginSound);
         public void PlayLock() => PlaySound(lockSound);
         public void PlayVolumeTest() => PlaySound(volumeTestSound);
-
-        /// <summary>
-        /// Helper to adjust external UI AudioSources to match system volume.
-        /// </summary>
-        public void ApplyToSource(AudioSource targetSource, float baseVolume = 1f)
-        {
-            if (targetSource != null)
-            {
-                targetSource.volume = EffectiveVolume * Mathf.Clamp01(baseVolume);
-                targetSource.mute = isMuted;
-            }
-        }
     }
 }

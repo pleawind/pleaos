@@ -4,10 +4,11 @@ using UnityEngine.UI;
 namespace PleaOS
 {
     /// <summary>
-    /// The wireless icon in the system tray: the signal bars, crossed out while there
-    /// is no connection. Its balloons point at this icon, each replacing the one before, and go
-    /// by the bars, not by the connection: 0 is "Connection Lost", reaching 2 or 3 from below is
-    /// "Connection Established", reaching 1 is "Weak Signal". Every balloon is one of those moments, with no timer of its own.
+    /// The wireless icon in the system tray: the signal bars, crossed out while there is no
+    /// connection. Its balloons point at this icon, each replacing the one before, and go by the
+    /// bars, not by the connection: 0 is "Connection Lost", reaching 2 or 3 from below is
+    /// "Connection Established", reaching 1 is "Weak Signal". Every balloon is one of those
+    /// moments, with no timer of its own.
     /// The first report is the starting state: only 0 or 1 bars get a balloon then.
     /// They are not bell notifications: they do not count as unread. Clicking the icon opens the
     /// network menu.
@@ -23,7 +24,7 @@ namespace PleaOS
 
         [Header("Connection Lost")]
         [SerializeField] private string lostTitle = "Connection Lost";
-        [SerializeField] private string lostMessage = "The wireless connection lost. Pages will not load.";
+        [SerializeField] private string lostMessage = "The wireless connection was lost.";
         [SerializeField] private Sprite lostIcon;
 
         [Header("Connection Back")]
@@ -56,6 +57,7 @@ namespace PleaOS
 
         private void OnDisable()
         {
+            Pretend(false);
             Signal.Changed -= Show;
             if (button != null) button.onClick.RemoveListener(ToggleMenu);
         }
@@ -65,17 +67,52 @@ namespace PleaOS
             if (menu != null) menu.ToggleMenu();
         }
 
-        private void Show()
+        // The tutorial is showing what a lost connection looks like: the icon stays crossed out.
+        private bool pretending;
+        private Notification pretendBalloon;
+
+        /// <summary>
+        /// For show only (the tutorial's signal page): the icon crossed out and the Connection Lost
+        /// balloon, while the real connection is left alone. Off: the icon shows the real bars again.
+        /// </summary>
+        public void Pretend(bool on)
         {
+            if (on == pretending) return;
+            pretending = on;
+            // The menu says the same as the icon.
+            if (menu != null) menu.Pretend(on);
+            if (on)
+            {
+                if (icon != null && bars.Length > 0 && bars[0] != null) icon.sprite = bars[0];
+                if (balloon != null) balloon.Dismiss(shown);
+                pretendBalloon = new Notification(lostTitle, lostMessage, lostIcon, null, (RectTransform)transform, true);
+                shown = pretendBalloon;
+                if (balloon != null) balloon.Show(pretendBalloon);
+                return;
+            }
+            if (balloon != null && pretendBalloon != null) balloon.Dismiss(pretendBalloon);
+            if (shown == pretendBalloon) shown = null;
+            pretendBalloon = null;
+            ShowIcon();
+        }
+
+        private void ShowIcon()
+        {
+            if (pretending) return;
             bool online = Signal.Online;
             int count = online ? Signal.Bars : 0;
             if (icon != null && count < bars.Length && bars[count] != null) icon.sprite = bars[count];
+        }
+
+        private void Show()
+        {
+            ShowIcon();
 
             int level = Signal.Bars;
             if (!known)
             {
-                // Before the first report, the bars are only Signal's default. Its first report is
-                // the starting state, not a change: only a bad start is worth a balloon.
+                // Before the first report, the bars are only Signal's default. That report is the
+                // starting state, not a change: only a bad start is worth a balloon.
                 if (Signal.Reported)
                 {
                     known = true;

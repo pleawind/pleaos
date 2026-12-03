@@ -13,7 +13,7 @@ namespace PleaOS
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (controller != null) controller.CloseMenu();
+            if (controller != null) controller.CloseMenuSlow();
 
             BackdropPassThrough.Forward(eventData, gameObject, controller != null ? controller.transform : null,
                 go => controller != null && controller.IsNetworkButton(go));

@@ -51,7 +51,7 @@ namespace PleaOS
         private void Update()
         {
 #if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) CloseMenu();
+            if (Keyboard.current != null && OsInput.Allowed && Keyboard.current.escapeKey.wasPressedThisFrame) CloseMenu();
 #else
             if (Input.GetKeyDown(KeyCode.Escape)) CloseMenu();
 #endif
@@ -79,6 +79,7 @@ namespace PleaOS
             if (backdrop != null) backdrop.SetActive(false);
         }
 
+        /// <summary>The button's click: opens or closes it.</summary>
         public void ToggleMenu()
         {
             if (Time.frameCount == lastActionFrame) return;
@@ -86,28 +87,40 @@ namespace PleaOS
             else OpenMenu();
         }
 
+        /// <summary>A click beside it (its backdrop): closes it.</summary>
+        public void CloseMenuSlow() { if (IsOpen) CloseMenu(); }
+
         public bool IsNetworkButton(GameObject go)
         {
             if (networkButton == null || go == null) return false;
             return go == networkButton.gameObject || go.transform.IsChildOf(networkButton.transform);
         }
 
+        private bool pretending;
+
+        /// <summary>For show only (the tutorial's signal page): reads No connection, 0 bars, while the real connection is left alone.</summary>
+        public void Pretend(bool on)
+        {
+            pretending = on;
+            Refresh();
+        }
+
         private void Refresh()
         {
-            bool online = Signal.Online;
-            int count = Signal.Bars;
+            bool online = Signal.Online && !pretending;
+            int count = pretending ? 0 : Signal.Bars;
             int shown = online ? count : 0;
 
             if (signalIcon != null && shown < bars.Length && bars[shown] != null) signalIcon.sprite = bars[shown];
             if (statusText != null)
             {
-                statusText.text = online ? connectedText : offlineText;
+                statusText.text = Lang.T(online ? connectedText : offlineText);
                 statusText.color = online ? connectedColor : offlineColor;
             }
             if (signalText != null)
             {
                 string name = count < strengthNames.Length ? strengthNames[count] : count.ToString();
-                signalText.text = string.Format(signalFormat, name, count);
+                signalText.text = Lang.F(signalFormat, Lang.T(name), count);
             }
         }
     }

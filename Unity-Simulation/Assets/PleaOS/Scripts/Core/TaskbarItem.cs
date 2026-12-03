@@ -14,6 +14,8 @@ namespace PleaOS
         [SerializeField] private Color focusedColor = new Color32(0x17, 0x47, 0x93, 0xFF);
 
         private Window linkedWindow;
+        // The window's title in English: shown in PleaOS's language, again whenever that changes.
+        private string title;
         private Color normalColor;
         private bool colorsRead;
 
@@ -32,12 +34,28 @@ namespace PleaOS
             button.colors = colors;
         }
 
+        /// <summary>A new icon on the button, e.g. an app showing a different state.</summary>
+        private void OnEnable() => Lang.Changed += ShowTitle;
+
+        private void OnDisable() => Lang.Changed -= ShowTitle;
+
+        private void ShowTitle()
+        {
+            if (titleText != null && title != null) titleText.text = Lang.T(title);
+        }
+
+        public void SetIcon(Sprite icon)
+        {
+            if (iconImage == null || icon == null) return;
+            iconImage.sprite = icon;
+            iconImage.gameObject.SetActive(true);
+        }
+
         public void Setup(Window window, string title, Sprite icon = null)
         {
             linkedWindow = window;
-
-            if (titleText != null)
-                titleText.text = title;
+            this.title = title;
+            ShowTitle();
 
             if (iconImage != null)
             {
@@ -63,22 +81,13 @@ namespace PleaOS
         {
             if (linkedWindow == null) return;
             TaskbarManager.CloseMenus();
-
+            var window = linkedWindow;
             // Case 1: the window is minimized (inactive), reopen it and bring it to the front
-            if (!linkedWindow.gameObject.activeSelf)
-            {
-                linkedWindow.ShowFromTaskbar();
-            }
+            if (!window.gameObject.activeSelf) window.ShowFromTaskbar();
             // Case 2: the window is open but behind others, bring it to the front
-            else if (!linkedWindow.IsFrontmost())
-            {
-                linkedWindow.BringToFront();
-            }
+            else if (!window.IsFrontmost()) window.BringToFront();
             // Case 3: the window is already in front, so pressing again minimizes it
-            else
-            {
-                linkedWindow.Minimize();
-            }
+            else window.MinimizeNow();
         }
     }
 }

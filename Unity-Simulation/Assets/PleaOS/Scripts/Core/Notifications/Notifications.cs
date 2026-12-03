@@ -20,8 +20,12 @@ namespace PleaOS
         /// <summary>Bad news (connection lost, weak signal): the balloon plays the warning sound instead of the notification sound.</summary>
         public readonly bool Warning;
 
-        public Notification(string title, string message, Sprite icon = null, Action onClick = null, RectTransform anchor = null, bool warning = false)
+        /// <summary>No balloon when it comes: only the count on the bell goes up; clicking the bell shows it (the tutorial's sample).</summary>
+        public readonly bool Quiet;
+
+        public Notification(string title, string message, Sprite icon = null, Action onClick = null, RectTransform anchor = null, bool warning = false, bool quiet = false)
         {
+            Quiet = quiet;
             Title = title;
             Message = message;
             Icon = icon;
@@ -48,6 +52,9 @@ namespace PleaOS
         public static int Unread { get; private set; }
 
         public static event Action<Notification> Posted;
+
+        /// <summary>A notification was taken back (e.g. an older message one, replaced by the newest).</summary>
+        public static event Action<Notification> Removed;
         public static event Action UnreadChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -56,6 +63,7 @@ namespace PleaOS
             recent.Clear();
             Unread = 0;
             Posted = null;
+            Removed = null;
             UnreadChanged = null;
         }
 
@@ -69,6 +77,29 @@ namespace PleaOS
             Unread++;
             UnreadChanged?.Invoke();
             Posted?.Invoke(notification);
+        }
+
+        /// <summary>Takes one back: out of the list, off the count if it was unread, its balloon gone.</summary>
+        public static void Remove(Notification notification)
+        {
+            int index = notification == null ? -1 : recent.IndexOf(notification);
+            if (index < 0) return;
+            bool unread = index >= recent.Count - Unread;
+            recent.RemoveAt(index);
+            if (unread && Unread > 0)
+            {
+                Unread--;
+                UnreadChanged?.Invoke();
+            }
+            Removed?.Invoke(notification);
+        }
+
+        /// <summary>Everything gone: a fresh start of the OS.</summary>
+        public static void Clear()
+        {
+            recent.Clear();
+            Unread = 0;
+            UnreadChanged?.Invoke();
         }
 
         public static void MarkAllRead()

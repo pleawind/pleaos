@@ -19,11 +19,14 @@ To try it, follow the steps in [`Unity-Simulation/README.md`](Unity-Simulation/R
 
 ## What's in it
 
-- **Login screen** with log in, lock and log off
-- **Window system:** open, close, minimize, maximize, drag and resize
+- **Login screen** with log in and lock
+- **Window system:** open, close, minimize, maximize, drag, resize and snap
 - **Taskbar and start menu** that work like Windows
-- **System tray:** sound, network signal, notifications and a timer
-- **Built-in apps:** Minesweeper, Paint, Notepad and Terminal; This PC is planned
+- **System tray:** sound, network signal, notifications, the PleaGuard antivirus and a clock
+- **Power cuts:** a black, silent screen, then a restart screen and the lock screen
+- **English and Turkish**, switchable at runtime
+- **Its own cursor**, drawn inside the OS
+- **Built-in apps:** Minesweeper, Paint, Notepad, Terminal, PleaGuard, About PleaOS and a Tutorial; This PC is planned
 
 ## Credits
 

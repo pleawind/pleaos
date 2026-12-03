@@ -71,7 +71,7 @@ namespace PleaOS
         private void Update()
         {
 #if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current != null && OsInput.Allowed && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 CloseMenu();
             }
@@ -97,6 +97,27 @@ namespace PleaOS
             }
         }
 
+        /// <summary>
+        /// Opens it without the sheet that closes it on a click elsewhere: the tutorial shows
+        /// the programs in it while the player clicks Next. Closes as usual.
+        /// </summary>
+        public void OpenForTutorial()
+        {
+            lastActionFrame = Time.frameCount;
+            // Opened for the first time, the menu's Awake runs now: it must not close it again.
+            isOpening = true;
+            try
+            {
+                TaskbarManager.CloseMenus(this);
+                MenuReveal.Show(Panel);
+                ShowStartButton(true);
+            }
+            finally
+            {
+                isOpening = false;
+            }
+        }
+
         public void CloseMenu()
         {
             lastActionFrame = Time.frameCount;
@@ -111,19 +132,16 @@ namespace PleaOS
             if (startButtonImage != null) startButtonImage.color = open ? startButtonOpenColor : startButtonColor;
         }
 
+        /// <summary>The button's click: opens or closes it.</summary>
         public void ToggleMenu()
         {
             if (Time.frameCount == lastActionFrame) return;
-
-            if (IsOpen)
-            {
-                CloseMenu();
-            }
-            else
-            {
-                OpenMenu();
-            }
+            if (IsOpen) CloseMenu();
+            else OpenMenu();
         }
+
+        /// <summary>A click beside it (its backdrop): closes it.</summary>
+        public void CloseMenuSlow() { if (IsOpen) CloseMenu(); }
 
         public bool IsStartButton(GameObject go)
         {

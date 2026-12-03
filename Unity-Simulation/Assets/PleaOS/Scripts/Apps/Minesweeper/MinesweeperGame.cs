@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace PleaOS
 {
-    public class MinesweeperGame : MonoBehaviour
+    public class MinesweeperGame : MonoBehaviour, IRestartReset
     {
         public enum GameState
         {
@@ -49,7 +49,6 @@ namespace PleaOS
 
         public int Width => gridWidth;
         public int Height => gridHeight;
-        public int TotalMines => totalMines;
         public GameState State => gameState;
 
         private MinesweeperCell[,] grid;
@@ -324,6 +323,13 @@ namespace PleaOS
 
             cell.Init(this, x, y);
             return cell;
+        }
+
+        /// <summary>The computer restarted: a new game, as if it had never been played.</summary>
+        public void ResetOnRestart()
+        {
+            if (grid == null) return; // never opened: nothing played yet
+            ResetGame();
         }
 
         public void ResetGame()
@@ -701,29 +707,20 @@ namespace PleaOS
         {
             while (gameState == GameState.Playing && elapsedSeconds < 999)
             {
-                yield return new WaitForSeconds(1f);
+                // A second of use: the clock holds while the computer is off, starting or locked
+                // (2026-11-27), and goes on from there after the login.
+                float waited = 0f;
+                while (waited < 1f)
+                {
+                    yield return null;
+                    if (OsState.Usable) waited += Time.deltaTime;
+                }
                 if (gameState != GameState.Playing) yield break;
 
                 elapsedSeconds++;
                 if (timerText != null)
                 {
                     timerText.text = elapsedSeconds.ToString("D3");
-                }
-            }
-        }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void EnsureMinesweeperAttached()
-        {
-            var windows = Resources.FindObjectsOfTypeAll<Window>();
-            foreach (var window in windows)
-            {
-                if (window.WindowTitle == "Minesweeper" || window.gameObject.name == "Window_Minesweeper")
-                {
-                    if (window.GetComponent<MinesweeperGame>() == null)
-                    {
-                        window.gameObject.AddComponent<MinesweeperGame>();
-                    }
                 }
             }
         }

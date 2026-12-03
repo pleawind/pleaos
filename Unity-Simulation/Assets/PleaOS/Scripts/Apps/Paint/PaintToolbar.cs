@@ -59,6 +59,9 @@ namespace PleaOS
             Refresh();
         }
 
+        // Opening shows the brush as it is now: a restart may have put it back to the start.
+        private void OnEnable() => Refresh();
+
         /// <summary>The window cannot get narrower than the bar's contents.</summary>
         private void KeepToolbarOnScreen()
         {

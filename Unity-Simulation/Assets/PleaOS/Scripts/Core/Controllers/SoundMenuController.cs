@@ -120,7 +120,7 @@ namespace PleaOS
         private void Update()
         {
 #if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && IsOpen)
+            if (Keyboard.current != null && OsInput.Allowed && Keyboard.current.escapeKey.wasPressedThisFrame && IsOpen)
             {
                 CloseMenu();
             }
@@ -171,19 +171,16 @@ namespace PleaOS
             if (backdrop != null) backdrop.SetActive(false);
         }
 
+        /// <summary>The button's click: opens or closes it.</summary>
         public void ToggleMenu()
         {
             if (Time.frameCount == lastActionFrame) return;
-
-            if (IsOpen)
-            {
-                CloseMenu();
-            }
-            else
-            {
-                OpenMenu();
-            }
+            if (IsOpen) CloseMenu();
+            else OpenMenu();
         }
+
+        /// <summary>A click beside it (its backdrop): closes it.</summary>
+        public void CloseMenuSlow() { if (IsOpen) CloseMenu(); }
 
         private void PlayVolumeTest()
         {
@@ -278,7 +275,7 @@ namespace PleaOS
 
             if (muteText != null)
             {
-                muteText.text = muted ? "Unmute" : "Mute";
+                muteText.text = Lang.T(muted ? "Unmute" : "Mute");
             }
 
             if (muteIcon != null)
