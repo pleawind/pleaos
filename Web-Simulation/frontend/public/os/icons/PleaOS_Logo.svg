@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>PleaOS</title>
+  <defs><rect id="b" x="461.5" y="248.75" width="44.5" height="14.5" fill="#fff"/></defs>
+  <use href="#b" transform="rotate(25 256 256)" opacity="0.38"/>
+  <use href="#b" transform="rotate(30 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(35 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(40 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(45 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(50 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(55 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(60 256 256)"/>
+  <use href="#b" transform="rotate(65 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(70 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(75 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(80 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(85 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(90 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(95 256 256)" opacity="0.38"/>
+  <use href="#b" transform="rotate(145 256 256)" opacity="0.38"/>
+  <use href="#b" transform="rotate(150 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(155 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(160 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(165 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(170 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(175 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(180 256 256)"/>
+  <use href="#b" transform="rotate(185 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(190 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(195 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(200 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(205 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(210 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(215 256 256)" opacity="0.38"/>
+  <use href="#b" transform="rotate(265 256 256)" opacity="0.38"/>
+  <use href="#b" transform="rotate(270 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(275 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(280 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(285 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(290 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(295 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(300 256 256)"/>
+  <use href="#b" transform="rotate(305 256 256)" opacity="0.988"/>
+  <use href="#b" transform="rotate(310 256 256)" opacity="0.949"/>
+  <use href="#b" transform="rotate(315 256 256)" opacity="0.886"/>
+  <use href="#b" transform="rotate(320 256 256)" opacity="0.796"/>
+  <use href="#b" transform="rotate(325 256 256)" opacity="0.682"/>
+  <use href="#b" transform="rotate(330 256 256)" opacity="0.545"/>
+  <use href="#b" transform="rotate(335 256 256)" opacity="0.38"/>
+</svg>

@@ -94,7 +94,7 @@ function App() {
 
       <nav className="taskbar">
         <button className="start-button">
-          <img src={os('icons/Icon_StartButton.png')} alt="" />
+          <img src={os('icons/PleaOS_Logo.svg')} alt="" />
           Start
         </button>
 
