@@ -69,7 +69,13 @@ function App() {
 
         <div className="page">
           <iframe className="site-frame" src={SITE_URL} title="ataernn.com" tabIndex={-1} />
-          <a className="site-link" href={SITE_URL} aria-label="Open ataernn.com" />
+          <a
+            className="site-link"
+            href={SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open ataernn.com in a new tab"
+          />
         </div>
       </section>
 
