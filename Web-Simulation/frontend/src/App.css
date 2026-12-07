@@ -190,103 +190,26 @@
 /* ---------- Page ---------- */
 
 .page {
+  position: relative;
   flex: 1;
   min-height: 0;
-  overflow: auto;
-  background-color: #f4f0e6;
-  background-image: radial-gradient(#ddd6c6 0.9px, transparent 1.2px);
-  background-size: 12px 12px;
-  user-select: text;
-}
-
-.site {
-  max-width: 470px;
-  margin: 0 auto;
-  padding: 26px 20px 20px;
-  text-align: center;
-  color: #2b2b2b;
-}
-
-.cone {
-  display: block;
-  margin: 0 auto;
-  transform-origin: 50% 90%;
-  animation: wobble 2.6s ease-in-out infinite;
-}
-
-.site h1 {
-  margin: 6px 0 8px;
-  font: 400 clamp(30px, 5vw, 44px) / 1 'VT323', monospace;
-  color: #d40000;
-  letter-spacing: 3px;
-  text-shadow: 2px 2px 0 #f6cfc4;
-}
-
-.blink {
-  animation: blink 1.4s steps(1, end) infinite;
-}
-
-.barrier {
-  display: block;
-  margin: 0 auto 10px;
-  max-width: 100%;
-  height: auto;
-}
-
-.lamp {
-  animation: lamp 1.2s steps(1, end) infinite;
-}
-
-.lamp-b {
-  animation-delay: 0.6s;
-}
-
-.main-message {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.sub-message {
-  margin-top: 3px;
-  font-size: 12px;
-  color: #666;
-}
-
-.progress-track {
-  margin: 22px 0 5px;
-  position: relative;
-  height: 14px;
-  background: #fff;
-  border: 1px solid #8a8a8a;
-  border-radius: 2px;
-  box-shadow: inset 1px 1px 1px #d0d0d0;
   overflow: hidden;
+  background: #fff;
 }
 
-/* Indeterminate "marquee": three blocks sweep across and wrap around. */
-.progress-fill {
+.site-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* Transparent layer over the frame: any click sends the visitor to the real site. */
+.site-link {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 40%;
-  width: 30px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
-    linear-gradient(180deg, #a9dd9b 0%, #5fbf4a 45%, #3ea52b 55%, #6cc95a 100%);
-  animation: marquee 2.2s linear infinite;
-}
-
-.footer-message {
-  margin-top: 14px;
-  font-size: 12px;
-  font-style: italic;
-  color: #777;
-}
-
-.site-footer {
-  margin-top: 18px;
-  font-size: 10px;
-  color: #9a9384;
+  inset: 0;
+  cursor: pointer;
 }
 
 /* ---------- Taskbar ---------- */
@@ -380,39 +303,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Under construction notice, centred in the taskbar. */
+.notice {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.notice-title {
+  font: 400 22px / 1 'VT323', monospace;
+  letter-spacing: 2px;
+  color: #ffd23f;
+  text-shadow: 1px 1px 0 #7a1f00;
+}
+
+.notice-sub {
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
 /* ---------- Animations ---------- */
 
 @keyframes blink {
   50% {
     opacity: 0.2;
-  }
-}
-
-@keyframes wobble {
-
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-
-  50% {
-    transform: rotate(6deg);
-  }
-}
-
-@keyframes lamp {
-  50% {
-    fill: #7a3b00;
-  }
-}
-
-@keyframes marquee {
-  from {
-    left: -30px;
-  }
-
-  to {
-    left: 100%;
   }
 }
 
@@ -438,6 +361,16 @@
     left: 8px;
     right: 8px;
     bottom: calc(var(--taskbar-h) + 8px);
+  }
+
+  .task,
+  .notice-sub {
+    display: none;
+  }
+
+  .notice-title {
+    font-size: 18px;
+    letter-spacing: 1px;
   }
 
   .tray {
