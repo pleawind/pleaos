@@ -11,7 +11,7 @@ A Windows XP–inspired web interface built with Angular to run directly in a br
 - **Web Simulation (Angular):** 🟡 On Hold / Suspended
 
 ## 🛠️ Running it
-Needs Node.js 20.19+, 22.12+ or 24+ (Angular 21).
+Needs Node.js 22.22.3+, 24.15+ or 26+ (Angular 22).
 
 ```bash
 cd frontend
