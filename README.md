@@ -13,7 +13,7 @@ Each folder in this repository is a separate implementation of PleaOS.
 | Folder | Engine | Status |
 | --- | --- | --- |
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
-| [`Web-Simulation/`](Web-Simulation/README.md) | React | Suspended Temporarily |
+| [`Web-Simulation/`](Web-Simulation/README.md) | Angular | Suspended Temporarily |
 
 To try it, follow the steps in [`Unity-Simulation/README.md`](Unity-Simulation/README.md).
 

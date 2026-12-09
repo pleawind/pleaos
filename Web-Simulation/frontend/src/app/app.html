@@ -1,0 +1,81 @@
+<main class="desktop" [style.background-image]="'url(' + os('background.jpg') + ')'">
+  <ul class="desktop-icons">
+    @for (item of desktopIcons; track item.label) {
+      <li class="desktop-icon">
+        <img [src]="os(item.icon)" alt="" draggable="false" />
+        <span>{{ item.label }}</span>
+      </li>
+    }
+  </ul>
+
+  <section class="window" aria-label="Browser">
+    <header class="title-bar">
+      <span class="title">Browser</span>
+      <span class="window-controls">
+        <button class="ctl" aria-label="Minimize">
+          <img [src]="os('window/Glyph_Minimize.png')" alt="" />
+        </button>
+        <button class="ctl" aria-label="Maximize">
+          <img [src]="os('window/Glyph_Maximize.png')" alt="" />
+        </button>
+        <button class="ctl ctl-close" aria-label="Close">
+          <img [src]="os('window/Glyph_Close.png')" alt="" />
+        </button>
+      </span>
+    </header>
+
+    <div class="toolbar">
+      <button class="tool" aria-label="Back">
+        <img [src]="os('browser/Icon_Back.png')" alt="" />
+      </button>
+      <button class="tool" aria-label="Forward">
+        <img [src]="os('browser/Icon_Forward.png')" alt="" />
+      </button>
+      <button class="tool" aria-label="Home">
+        <img [src]="os('browser/Icon_Home.png')" alt="" />
+      </button>
+      <div class="address">ataernn.com</div>
+      <button class="go" aria-label="Go">
+        <img [src]="os('browser/Icon_Go.png')" alt="" />
+      </button>
+      <button class="tool" aria-label="Sound">
+        <img [src]="os('browser/Icon_Sound.png')" alt="" />
+      </button>
+    </div>
+
+    <div class="page">
+      <iframe class="site-frame" [src]="siteFrame" title="ataernn.com" tabindex="-1"></iframe>
+      <a
+        class="site-link"
+        [href]="siteUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open ataernn.com in a new tab"
+      ></a>
+    </div>
+  </section>
+
+  <nav class="taskbar">
+    <button class="start-button">
+      <img [src]="os('icons/PleaOS_Logo.svg')" alt="" />
+      Start
+    </button>
+
+    <button class="task is-active">
+      <img [src]="os('icons/Icon_Browser.png')" alt="" />
+      <span>Browser</span>
+    </button>
+
+    <div class="notice" role="status">
+      <span class="notice-title blink">UNDER CONSTRUCTION</span>
+      <span class="notice-sub">Please check back later.</span>
+    </div>
+
+    <div class="tray">
+      <img [src]="os('tray/Icon_Wifi3.png')" alt="Wi-Fi" />
+      <img [src]="os('tray/Icon_Sound.png')" alt="Sound" />
+      <img [src]="os('tray/Icon_WhiteBell.png')" alt="Notifications" />
+      <time [attr.datetime]="now().toISOString()">{{ clock() }}</time>
+    </div>
+  </nav>
+</main>
