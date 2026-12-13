@@ -538,8 +538,14 @@ namespace PleaOS
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            BringToFront();
+            RaiseByClick();
         }
+
+        /// <summary>
+        /// Clicked into it: it comes to the front and takes the keys. The click itself still reaches
+        /// what is under the cursor.
+        /// </summary>
+        public void RaiseByClick() => BringToFront();
 
         public void BringToFront()
         {

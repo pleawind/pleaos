@@ -132,7 +132,7 @@ namespace PleaOS
         {
             // The canvas takes the press, so the window would not hear it: bring it forward here.
             var window = GetComponentInParent<Window>();
-            if (window != null) window.BringToFront();
+            if (window != null) window.RaiseByClick();
 
             if (eventData.button != PointerEventData.InputButton.Left) return;
             if (GetPixelCoord(eventData, out Vector2 pixelPos))

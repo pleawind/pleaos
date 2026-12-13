@@ -8,7 +8,9 @@ namespace PleaOS
     /// Dragging by the title bar. As in Windows: if the cursor reaches the left/right edge
     /// the window snaps to that half, the top edge maximizes it; before release the target
     /// is shown as a translucent box. A snapped window dragged away returns to its own size.
-    /// Double-clicking the title bar maximizes or restores a resizable window.
+    /// Double-clicking the title bar maximizes or restores a resizable window. Only two clicks that
+    /// stood still count (dragging a window soon after a click must not maximize it): a click that
+    /// ended a drag starts nothing, and the second click must land near the first.
     /// </summary>
     public class WindowDragger : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
     {
@@ -24,8 +26,20 @@ namespace PleaOS
         [Tooltip("How much of the window stays on screen when it is pushed out sideways, as in Windows.")]
         [SerializeField] private float minVisible = 100f;
 
+        [Header("Double Click")]
+        [Tooltip("Seconds between the two clicks of a double click.")]
+        [SerializeField] private float doubleClickSeconds = 0.3f;
+        [Tooltip("How far apart the two clicks may land, in screen pixels.")]
+        [SerializeField] private float doubleClickSlop = 6f;
+
         private Vector2 offset;
         private bool moving;
+        // The frame a drag ended in: the click that comes with its release is no half of a double click.
+        // (No pointer-down handler here: it would take the press from the Window, which brings it to the front.)
+        private int dragEndedFrame = -1;
+        // The last click that stood still; time below zero: none waiting for a second.
+        private float lastClickTime = -1f;
+        private Vector2 lastClickAt;
         private Window.Snap pending = Window.Snap.None;
         private RectTransform preview;
 
@@ -52,6 +66,7 @@ namespace PleaOS
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            lastClickTime = -1f;
             moving = false;
             if (targetWindow == null || !Pointer(eventData, out var grab)) return;
             moving = true;
@@ -76,6 +91,7 @@ namespace PleaOS
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            dragEndedFrame = Time.frameCount;
             if (!moving) return;
             moving = false;
 
@@ -86,7 +102,28 @@ namespace PleaOS
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left || eventData.clickCount != 2) return;
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+
+            // The release of a drag (the click may come just before or just after the drag's end):
+            // neither the first nor the second click of a double click.
+            if (eventData.dragging || moving || Time.frameCount == dragEndedFrame)
+            {
+                lastClickTime = -1f;
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            bool second = lastClickTime >= 0f
+                && now - lastClickTime <= doubleClickSeconds
+                && (eventData.position - lastClickAt).sqrMagnitude <= doubleClickSlop * doubleClickSlop;
+            if (!second)
+            {
+                lastClickTime = now;
+                lastClickAt = eventData.position;
+                return;
+            }
+
+            lastClickTime = -1f;
             // Fixed-size windows (the Error window) stay as they are, as with snapping.
             if (window != null && window.Resizable) window.ToggleMaximize();
         }

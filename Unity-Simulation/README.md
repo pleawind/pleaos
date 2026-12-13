@@ -27,6 +27,7 @@ The first import downloads the packages and builds the `Library` folder, so it t
 ### Window system
 - Open, close, minimize, and maximize/restore windows
 - Drag windows by the title bar, resize from the corner, snap to the left or right half or to the full screen
+- Resizing stops at the taskbar and the screen's edge; a double click on the title bar maximizes or restores
 - Clicking a window brings it to the front; windows can be set to open maximized
 
 ### Taskbar and start menu
@@ -51,6 +52,10 @@ The first import downloads the packages and builds the `Library` folder, so it t
 
 ### Cursor
 - PleaOS draws its own cursor: a click on the screen takes the mouse, `Esc` gives it back
+- Its shape changes like Windows': a double arrow on a window's resize corner, an I-beam over text fields
+
+### Text fields
+- One click places the caret, two select the word, three the whole line (`TextClicks`)
 
 ### System sounds
 - `SystemSoundManager` plays click, error, warning and notification sounds at the system volume
@@ -119,4 +124,4 @@ PleaOS doesn't depend on any host code. A game that shows it on a screen talks t
 
 ## Credits
 
-Icons come from Fluent Emoji, Fluent UI System Icons (Microsoft, MIT) and Tabler Icons (Paweł Kuna, MIT); the wallpaper from Poly Haven (CC0); sounds from OpenGameArt (qubodup and Kenney, CC0). The full list, with the MIT copyright lines, is in [`Assets/PleaOS/Art/SOURCES.md`](Assets/PleaOS/Art/SOURCES.md).
+Most icons are drawn for PleaOS; the rest come from Fluent Emoji, Fluent UI System Icons (Microsoft, MIT), Tabler Icons (Paweł Kuna, MIT) and the Tango Icon Library (public domain); the wallpaper from the WordPress Photo Directory (CC0); sounds from OpenGameArt (qubodup and Kenney, CC0). The full list, with the MIT copyright lines, is in [`Assets/PleaOS/Art/SOURCES.md`](Assets/PleaOS/Art/SOURCES.md).

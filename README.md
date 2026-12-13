@@ -30,4 +30,4 @@ To try it, follow the steps in [`Unity-Simulation/README.md`](Unity-Simulation/R
 
 ## Credits
 
-Icons come from Fluent Emoji, Fluent UI System Icons (Microsoft, MIT) and Tabler Icons (Paweł Kuna, MIT); the wallpaper from Poly Haven (CC0); sounds from OpenGameArt (qubodup and Kenney, CC0). The full list is in [`Unity-Simulation/Assets/PleaOS/Art/SOURCES.md`](Unity-Simulation/Assets/PleaOS/Art/SOURCES.md).
+Most icons are drawn for PleaOS; the rest come from Fluent Emoji, Fluent UI System Icons (Microsoft, MIT), Tabler Icons (Paweł Kuna, MIT) and the Tango Icon Library (public domain); the wallpaper from the WordPress Photo Directory (CC0); sounds from OpenGameArt (qubodup and Kenney, CC0). The full list is in [`Unity-Simulation/Assets/PleaOS/Art/SOURCES.md`](Unity-Simulation/Assets/PleaOS/Art/SOURCES.md).
