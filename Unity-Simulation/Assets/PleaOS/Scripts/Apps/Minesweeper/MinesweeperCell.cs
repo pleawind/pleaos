@@ -18,6 +18,11 @@ namespace PleaOS
         [SerializeField] private Sprite openSprite;
         [Tooltip("Tint of the mine that was clicked.")]
         [SerializeField] private Color explodedColor = new Color(0.9f, 0.2f, 0.2f, 1f);
+        [Tooltip("The mine, the same bomb as the Start menu's Minesweeper icon. Without it the cell shows the 💣 character.")]
+        [SerializeField] private Sprite mineSprite;
+        [Tooltip("How much of the cell the mine covers.")]
+        [Range(0.4f, 1f)]
+        [SerializeField] private float mineFill = 0.82f;
 
         public int X { get; private set; }
         public int Y { get; private set; }
@@ -30,6 +35,7 @@ namespace PleaOS
         public TextMeshProUGUI CellText => cellText;
 
         private MinesweeperGame game;
+        private Image mineImage;
 
         private void Awake()
         {
@@ -94,6 +100,29 @@ namespace PleaOS
                 cellText.text = string.Empty;
                 cellText.color = Color.black;
             }
+            ShowMine(false);
+        }
+
+        /// <summary>The mine's picture, made the first time a mine is shown: centred, over the background, under nothing.</summary>
+        private void ShowMine(bool show)
+        {
+            if (mineImage == null)
+            {
+                if (!show || mineSprite == null) return;
+                var go = new GameObject("Mine", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.layer = gameObject.layer;
+                var rt = (RectTransform)go.transform;
+                rt.SetParent(transform, false);
+                float inset = (1f - mineFill) * 0.5f;
+                rt.anchorMin = new Vector2(inset, inset);
+                rt.anchorMax = new Vector2(1f - inset, 1f - inset);
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                mineImage = go.GetComponent<Image>();
+                mineImage.sprite = mineSprite;
+                mineImage.preserveAspect = true;
+                mineImage.raycastTarget = false;
+            }
+            mineImage.gameObject.SetActive(show);
         }
 
         private string GetFlagSymbol()
@@ -140,9 +169,10 @@ namespace PleaOS
             {
                 ShowSurface(true, isExplodedMine ? explodedColor : Color.white);
 
+                ShowMine(mineSprite != null);
                 if (cellText != null)
                 {
-                    cellText.text = GetMineSymbol();
+                    cellText.text = mineSprite != null ? string.Empty : GetMineSymbol();
                     cellText.color = Color.black;
                 }
             }

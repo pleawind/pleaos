@@ -231,3 +231,5 @@ MonoBehaviour:
   hiddenSprite: {fileID: 21300000, guid: 544239756f7d31b48a274cfdfb5e4dfb, type: 3}
   openSprite: {fileID: 21300000, guid: 7c2ed880a2428834d87566b7025183f6, type: 3}
   explodedColor: {r: 0.9, g: 0.2, b: 0.2, a: 1}
+  mineSprite: {fileID: 21300000, guid: 85ff1d30abc927c41a5ff1fb84d28367, type: 3}
+  mineFill: 0.82

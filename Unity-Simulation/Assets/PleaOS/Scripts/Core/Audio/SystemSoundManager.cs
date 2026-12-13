@@ -15,11 +15,7 @@ namespace PleaOS
             {
                 if (instance == null)
                 {
-#if UNITY_2023_1_OR_NEWER
                     instance = Object.FindAnyObjectByType<SystemSoundManager>();
-#else
-                    instance = Object.FindObjectOfType<SystemSoundManager>();
-#endif
                 }
                 return instance;
             }

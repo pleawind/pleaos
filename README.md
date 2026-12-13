@@ -15,9 +15,31 @@ Each folder in this repository is a separate implementation of PleaOS.
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
 | [`Web-Simulation/`](Web-Simulation/README.md) | Angular | Suspended Temporarily |
 
-To try it, follow the steps in [`Unity-Simulation/README.md`](Unity-Simulation/README.md).
+## Web Simulation
 
-## What's in it
+[`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:
+
+- **Desktop** with the PleaOS wallpaper and the This PC, Browser and Images icons
+- **A browser window** with a title bar, toolbar and address bar, showing [ataernn.com](https://ataernn.com); a click on the page opens the site in a new tab
+- **Taskbar** with the Start button, the open window and a blinking "under construction" notice
+- **System tray** with notifications, sound, Wi-Fi and a live clock
+
+The whole desktop is one component (`src/app/app.ts`, `app.html`, `app.css`), and its images are in `public/os/`. Work on it is paused while the Unity version comes first; for now it does not have the Unity version's apps or window system.
+
+Running it needs Node.js 22.22.3+, 24.15+ or 26+:
+
+```bash
+cd Web-Simulation/frontend
+npm install
+npm start        # dev server at http://localhost:4200
+npm run build    # production build in dist/frontend/browser
+```
+
+It deploys to Vercel from `Web-Simulation/frontend` (`vercel.json` points Vercel at the Angular build output).
+
+## Unity Simulation
+
+[`Unity-Simulation/`](Unity-Simulation/README.md) is the full version, made with Unity 6. Setup steps and details are in its README. It has:
 
 - **Login screen** with log in and lock
 - **Window system:** open, close, minimize, maximize, drag, resize and snap

@@ -1,17 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 namespace PleaOS
 {
-    public class SoundMenuController : MonoBehaviour
+    public class SoundMenuController : TrayMenu
     {
         [Header("References")]
         [SerializeField] private GameObject soundMenuPanel;
-        [SerializeField] private GameObject backdrop;
         [SerializeField] private Button soundButton;
 
         [Header("Volume Controls")]
@@ -33,17 +29,13 @@ namespace PleaOS
         [SerializeField] private Sprite normalSoundSprite;
         [SerializeField] private Sprite mutedSoundSprite;
 
-        private bool isOpening = false;
-        private int lastActionFrame = -1;
         private bool isUpdatingUI = false;
 
         // The slider parts' own colours from the scene, so the design lives there.
         private Color backgroundColor = Color.white, fillColor = Color.white, handleColor = Color.white;
         private bool colorsRead;
 
-        public bool IsOpen => MenuReveal.IsShown(Panel);
-
-        private GameObject Panel => soundMenuPanel != null ? soundMenuPanel : gameObject;
+        protected override GameObject Panel => soundMenuPanel != null ? soundMenuPanel : gameObject;
 
         private void Awake()
         {
@@ -117,70 +109,7 @@ namespace PleaOS
             }
         }
 
-        private void Update()
-        {
-#if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current != null && OsInput.Allowed && Keyboard.current.escapeKey.wasPressedThisFrame && IsOpen)
-            {
-                CloseMenu();
-            }
-#else
-            if (Input.GetKeyDown(KeyCode.Escape) && IsOpen)
-            {
-                CloseMenu();
-            }
-#endif
-        }
-
-        public void OpenMenu()
-        {
-            lastActionFrame = Time.frameCount;
-            isOpening = true;
-            try
-            {
-#if UNITY_2023_1_OR_NEWER
-                var startMenu = FindAnyObjectByType<StartMenuController>();
-#else
-                var startMenu = FindObjectOfType<StartMenuController>();
-#endif
-                if (startMenu != null && startMenu.IsOpen)
-                {
-                    startMenu.CloseMenu();
-                }
-
-                var networkMenu = FindAnyObjectByType<NetworkMenuController>();
-                if (networkMenu != null && networkMenu.IsOpen) networkMenu.CloseMenu();
-
-                MenuReveal.Show(Panel);
-
-                if (backdrop != null) backdrop.SetActive(true);
-
-                SyncWithSoundManager();
-            }
-            finally
-            {
-                isOpening = false;
-            }
-        }
-
-        public void CloseMenu()
-        {
-            lastActionFrame = Time.frameCount;
-            MenuReveal.Hide(Panel);
-
-            if (backdrop != null) backdrop.SetActive(false);
-        }
-
-        /// <summary>The button's click: opens or closes it.</summary>
-        public void ToggleMenu()
-        {
-            if (Time.frameCount == lastActionFrame) return;
-            if (IsOpen) CloseMenu();
-            else OpenMenu();
-        }
-
-        /// <summary>A click beside it (its backdrop): closes it.</summary>
-        public void CloseMenuSlow() { if (IsOpen) CloseMenu(); }
+        protected override void OnOpened() => SyncWithSoundManager();
 
         private void PlayVolumeTest()
         {

@@ -1,9 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 namespace PleaOS
 {
@@ -12,10 +9,9 @@ namespace PleaOS
     /// the signal is. It follows <see cref="Signal"/> while open. The tray icon
     /// (<see cref="NetworkTray"/>) opens and closes it; the backdrop closes it on a click outside.
     /// </summary>
-    public class NetworkMenuController : MonoBehaviour
+    public class NetworkMenuController : TrayMenu
     {
         [Header("References")]
-        [SerializeField] private GameObject backdrop;
         [Tooltip("The tray icon. A click on it while the menu is open only closes the menu.")]
         [SerializeField] private Button networkButton;
 
@@ -33,10 +29,6 @@ namespace PleaOS
         [SerializeField] private string signalFormat = "Signal: {0} ({1}/3)";
         [SerializeField] private string[] strengthNames = { "None", "Weak", "Good", "Strong" };
 
-        private int lastActionFrame = -1;
-
-        public bool IsOpen => MenuReveal.IsShown(gameObject);
-
         private void OnEnable()
         {
             Signal.Changed += Refresh;
@@ -48,47 +40,7 @@ namespace PleaOS
             Signal.Changed -= Refresh;
         }
 
-        private void Update()
-        {
-#if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current != null && OsInput.Allowed && Keyboard.current.escapeKey.wasPressedThisFrame) CloseMenu();
-#else
-            if (Input.GetKeyDown(KeyCode.Escape)) CloseMenu();
-#endif
-        }
-
-        public void OpenMenu()
-        {
-            lastActionFrame = Time.frameCount;
-
-            // One tray popup at a time.
-            var start = FindAnyObjectByType<StartMenuController>();
-            if (start != null && start.IsOpen) start.CloseMenu();
-            var sound = FindAnyObjectByType<SoundMenuController>();
-            if (sound != null && sound.IsOpen) sound.CloseMenu();
-
-            MenuReveal.Show(gameObject);
-            if (backdrop != null) backdrop.SetActive(true);
-            Refresh();
-        }
-
-        public void CloseMenu()
-        {
-            lastActionFrame = Time.frameCount;
-            MenuReveal.Hide(gameObject);
-            if (backdrop != null) backdrop.SetActive(false);
-        }
-
-        /// <summary>The button's click: opens or closes it.</summary>
-        public void ToggleMenu()
-        {
-            if (Time.frameCount == lastActionFrame) return;
-            if (IsOpen) CloseMenu();
-            else OpenMenu();
-        }
-
-        /// <summary>A click beside it (its backdrop): closes it.</summary>
-        public void CloseMenuSlow() { if (IsOpen) CloseMenu(); }
+        protected override void OnOpened() => Refresh();
 
         public bool IsNetworkButton(GameObject go)
         {
