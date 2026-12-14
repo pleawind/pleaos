@@ -61,7 +61,7 @@
 
 .window {
   position: absolute;
-  top: calc(205 * var(--u));
+  top: calc(175 * var(--u));
   left: 7.7%;
   right: 6.3%;
   bottom: calc(130 * var(--u));
@@ -354,7 +354,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: calc(4 * var(--u));
+  gap: calc(2 * var(--u));
   color: #fff;
   text-align: right;
   white-space: nowrap;
@@ -363,32 +363,35 @@
 }
 
 .notice-title {
+  margin-bottom: calc(6 * var(--u));
   font: 400 calc(40 * var(--u)) / 1 'VT323', monospace;
   letter-spacing: calc(3 * var(--u));
   color: #ffd23f;
   text-shadow: 2px 2px 0 #7a1f00;
 }
 
-.notice-sub {
-  font-size: calc(18 * var(--u));
-  font-weight: bold;
+/* The lines under it are small, like the edition lines Windows writes on the desktop. */
+.notice-brand,
+.notice-version,
+.notice-note {
+  font-size: calc(16 * var(--u));
+  line-height: 1.25;
 }
 
 .notice-brand {
-  margin-top: calc(10 * var(--u));
-  font-size: calc(30 * var(--u));
-  font-weight: normal;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+
+.notice-brand img {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
 }
 
 .notice-brand b {
   font-weight: bold;
-}
-
-.notice-version,
-.notice-note {
-  font-size: calc(16 * var(--u));
-  opacity: 0.92;
 }
 
 /* ---------- Animations ---------- */
