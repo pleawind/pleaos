@@ -27,7 +27,7 @@ Each folder in this repository is a separate implementation of PleaOS.
 
 It uses the Unity version's art (wallpaper, icons, taskbar, tray and title bar buttons) and its sizes: everything is measured in the Unity scene's 1920 x 1080 units, so the page scales with the window like the Unity screen does.
 
-The whole desktop is one component (`src/app/app.ts`, `app.html`, `app.css`), and its images are in `public/os/`. Work on it is paused while the Unity version comes first; for now it does not have the Unity version's apps or window system.
+Each part has its own folder under `src/app/` (desktop icons, notice, window, Browser app, taskbar, tray), and `app.ts` only puts them together; images are in `public/os/`. Work on it is paused while the Unity version comes first; for now it has only the Browser app.
 
 Running it needs Node.js 22.22.3+, 24.15+ or 26+:
 

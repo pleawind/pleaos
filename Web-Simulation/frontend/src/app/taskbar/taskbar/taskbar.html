@@ -1,0 +1,13 @@
+<button class="start-button">
+  <img [src]="'icons/PleaOS_Logo.svg' | osAsset" alt="" />
+  <span>Start</span>
+</button>
+
+@for (item of items(); track item.title) {
+  <button class="task" [class.active]="item.active">
+    <img [src]="item.icon | osAsset" alt="" />
+    <span>{{ item.title }}</span>
+  </button>
+}
+
+<app-tray />

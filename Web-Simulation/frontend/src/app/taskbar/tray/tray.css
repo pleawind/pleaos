@@ -1,0 +1,47 @@
+/* Places from the Unity scene's SystemTray (300 units wide). */
+:host {
+  position: relative;
+  width: calc(300 * var(--u));
+  height: 100%;
+  margin-left: auto;
+  flex: none;
+  color: #fff;
+  font-size: calc(20 * var(--u));
+  border-style: solid;
+  border-width: 0 0 0 calc(2 * var(--u));
+  border-image: url('/os/taskbar/Tray.png') 0 0 0 2 fill / 0 0 0 calc(2 * var(--u)) stretch;
+}
+
+img {
+  position: absolute;
+  top: 50%;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  transform: translateY(-50%);
+}
+
+.shield {
+  left: calc(23 * var(--u));
+}
+
+.network {
+  left: calc(63 * var(--u));
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+.sound {
+  left: calc(103 * var(--u));
+}
+
+.bell {
+  left: calc(143 * var(--u));
+}
+
+time {
+  position: absolute;
+  top: 50%;
+  right: calc(24 * var(--u));
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}

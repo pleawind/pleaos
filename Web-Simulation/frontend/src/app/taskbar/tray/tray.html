@@ -1,0 +1,5 @@
+<img class="shield" [src]="'tray/Icon_TrayShield.png' | osAsset" alt="PleaGuard" />
+<img class="network" [src]="'tray/Icon_Wifi3.png' | osAsset" alt="Wi-Fi" />
+<img class="sound" [src]="'tray/Icon_Sound.png' | osAsset" alt="Sound" />
+<img class="bell" [src]="'tray/Icon_WhiteBell.png' | osAsset" alt="Notifications" />
+<time [attr.datetime]="now().toISOString()">{{ clock() }}</time>

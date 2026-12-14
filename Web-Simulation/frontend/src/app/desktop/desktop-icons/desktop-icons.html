@@ -1,0 +1,8 @@
+<ul>
+  @for (item of icons(); track item.label) {
+    <li>
+      <img [src]="item.icon | osAsset" alt="" />
+      <span>{{ item.label }}</span>
+    </li>
+  }
+</ul>

@@ -1,0 +1,84 @@
+:host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  flex: none;
+  height: calc(36 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--u));
+  background: linear-gradient(180deg, #fff 0, #f5f6f8 1px, #dde0e4 100%);
+  border-bottom: 1px solid #b9bec6;
+}
+
+.tool {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+}
+
+.tool img {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+.tool:disabled img {
+  opacity: 0.35;
+}
+
+.tool:hover:enabled {
+  background: url('/os/browser/ToolButton.png') center / 100% 100% no-repeat;
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  height: calc(26 * var(--u));
+  margin-left: calc(12 * var(--u));
+  padding: 0 calc(10 * var(--u));
+  display: flex;
+  align-items: center;
+  color: #444;
+  font-size: calc(15 * var(--u));
+  white-space: nowrap;
+  overflow: hidden;
+  border-image: url('/os/browser/AddressField.png') 14 fill / 4px stretch;
+}
+
+.go {
+  width: calc(30 * var(--u));
+  height: calc(24 * var(--u));
+  margin: 0 calc(6 * var(--u)) 0 calc(3 * var(--u));
+  display: grid;
+  place-items: center;
+  background: url('/os/browser/GoButton.png') center / 100% 100% no-repeat;
+  border-radius: 3px;
+}
+
+.go img {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.site-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}

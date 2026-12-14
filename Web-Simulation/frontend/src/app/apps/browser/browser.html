@@ -1,0 +1,22 @@
+<div class="toolbar">
+  <button class="tool" aria-label="Back" [disabled]="backSteps() === 0" (click)="back()">
+    <img [src]="'browser/Icon_Back.png' | osAsset" alt="" />
+  </button>
+  <button class="tool" aria-label="Forward" [disabled]="forwardSteps() === 0" (click)="forward()">
+    <img [src]="'browser/Icon_Forward.png' | osAsset" alt="" />
+  </button>
+  <button class="tool" aria-label="Home" (click)="home()">
+    <img [src]="'browser/Icon_Home.png' | osAsset" alt="" />
+  </button>
+  <div class="address">{{ address() }}</div>
+  <button class="go" aria-label="Go" (click)="home()">
+    <img [src]="'browser/Icon_Go.png' | osAsset" alt="" />
+  </button>
+  <button class="tool" aria-label="Sound">
+    <img [src]="'browser/Icon_Sound.png' | osAsset" alt="" />
+  </button>
+</div>
+
+<div class="page">
+  <iframe #frame class="site-frame" [src]="frameUrl()" [title]="address()"></iframe>
+</div>

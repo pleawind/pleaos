@@ -1,8 +1,12 @@
-:root {
-  --font-ui: Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
-  --font-title: 'Trebuchet MS', Tahoma, sans-serif;
+/* Global styles: the size unit, resets and the shared animation. Each part's own look is in its folder. */
 
-  font: 11px/1.4 var(--font-ui);
+:root {
+  /* One unit of the Unity scene (1920 x 1080), so the desktop scales like the Unity screen. */
+  --u: max(0.6px, min(100vw / 1920, 100dvh / 1080));
+  /* The part of the taskbar above the screen's bottom edge. */
+  --taskbar-h: calc(56 * var(--u));
+
+  font: 11px/1.4 Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
   color: #000;
   background: #3a6ea5;
   -webkit-font-smoothing: antialiased;
@@ -15,8 +19,7 @@
 }
 
 html,
-body,
-#root {
+body {
   height: 100%;
   margin: 0;
 }
@@ -26,13 +29,34 @@ body {
   background: #3a6ea5;
 }
 
-h1,
-h2,
-p {
-  margin: 0;
-}
-
 button {
+  padding: 0;
+  border: 0;
+  background: none;
   font: inherit;
   color: inherit;
+  cursor: default;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+.blink {
+  animation: blink 1.2s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+  }
 }

@@ -1,0 +1,116 @@
+/* The holder sets the first place with --win-top, --win-left, --win-right and --win-bottom. */
+:host {
+  position: absolute;
+  z-index: 1;
+  top: var(--win-top, 10%);
+  left: var(--win-left, 10%);
+  right: var(--win-right, 10%);
+  bottom: var(--win-bottom, 20%);
+  display: flex;
+  flex-direction: column;
+  background: #f4f0e6;
+  border: 1px solid #2a6fd6;
+  border-top: 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+}
+
+/* Moved by hand: the place and size come from the code. */
+:host(.moved) {
+  right: auto;
+  bottom: auto;
+}
+
+/* Fills the desktop above the taskbar. */
+:host(.maximized) {
+  inset: 0 0 var(--taskbar-h) 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:host(.maximized) .title-bar {
+  border-radius: 0;
+}
+
+:host(.dragging),
+:host(.dragging) * {
+  cursor: default;
+  user-select: none;
+}
+
+/* The focused title bar: the taskbar's picture in a brighter, paler tone of its blue. */
+.title-bar {
+  flex: none;
+  touch-action: none;
+  height: calc(40 * var(--u));
+  margin: 0 -1px;
+  padding: 0 calc(4 * var(--u)) 0 calc(12 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 4px 4px 0 0;
+  color: #fff;
+  font-size: calc(20 * var(--u));
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+  background: url('/os/taskbar/Taskbar.png') 0 0 / 100% 100%, #3c87f2;
+  background-blend-mode: multiply;
+}
+
+.title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-controls {
+  display: flex;
+  gap: calc(3 * var(--u));
+  flex: none;
+}
+
+.ctl {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  display: grid;
+  place-items: center;
+  background: url('/os/window/Button_BlueActive.png') center / 100% 100% no-repeat;
+}
+
+.ctl-close {
+  background-image: url('/os/window/Button_CloseActive.png');
+}
+
+.ctl img {
+  width: 100%;
+  height: 100%;
+}
+
+.ctl:hover:enabled {
+  filter: brightness(1.12);
+}
+
+.ctl:active:enabled {
+  filter: brightness(0.9);
+}
+
+/* A button this window does not offer. */
+.ctl:disabled {
+  background-image: url('/os/window/Button_Disabled.png');
+}
+
+.ctl:disabled img {
+  opacity: 0.5;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* While the window is dragged its app (a page in a frame, say) must not take the pointer. */
+:host(.dragging) .content {
+  pointer-events: none;
+}

@@ -1,0 +1,18 @@
+<header class="title-bar" (pointerdown)="startDrag($event)" (dblclick)="toggleMaximize()">
+  <span class="title">{{ title() }}</span>
+  <span class="window-controls">
+    <button class="ctl" [disabled]="!minimizable()" aria-label="Minimize">
+      <img [src]="'window/Glyph_Minimize.png' | osAsset" alt="" />
+    </button>
+    <button class="ctl" [attr.aria-label]="maximized() ? 'Restore' : 'Maximize'" (click)="toggleMaximize()">
+      <img [src]="(maximized() ? 'window/Glyph_Restore.png' : 'window/Glyph_Maximize.png') | osAsset" alt="" />
+    </button>
+    <button class="ctl ctl-close" [disabled]="!closable()" aria-label="Close">
+      <img [src]="'window/Glyph_Close.png' | osAsset" alt="" />
+    </button>
+  </span>
+</header>
+
+<div class="content">
+  <ng-content />
+</div>

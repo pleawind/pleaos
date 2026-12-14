@@ -1,0 +1,39 @@
+/* Places from the Unity scene: the first icon at (50, 50), 60 units big, its label under it. */
+:host {
+  position: absolute;
+  top: calc(50 * var(--u));
+  left: calc(20 * var(--u));
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(17 * var(--u));
+}
+
+li {
+  width: calc(120 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  line-height: calc(25 * var(--u));
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+
+img {
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+}
+
+@media (max-width: 640px) {
+  :host {
+    display: none;
+  }
+}
