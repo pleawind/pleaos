@@ -58,7 +58,7 @@
   <nav class="taskbar">
     <button class="start-button">
       <img [src]="os('icons/PleaOS_Logo.svg')" alt="" />
-      Start
+      <span>Start</span>
     </button>
 
     <button class="task is-active">
@@ -72,9 +72,10 @@
     </div>
 
     <div class="tray">
-      <img [src]="os('tray/Icon_Wifi3.png')" alt="Wi-Fi" />
-      <img [src]="os('tray/Icon_Sound.png')" alt="Sound" />
-      <img [src]="os('tray/Icon_WhiteBell.png')" alt="Notifications" />
+      <img class="tray-shield" [src]="os('tray/Icon_TrayShield.png')" alt="PleaGuard" />
+      <img class="tray-network" [src]="os('tray/Icon_Wifi3.png')" alt="Wi-Fi" />
+      <img class="tray-sound" [src]="os('tray/Icon_Sound.png')" alt="Sound" />
+      <img class="tray-bell" [src]="os('tray/Icon_WhiteBell.png')" alt="Notifications" />
       <time [attr.datetime]="now().toISOString()">{{ clock() }}</time>
     </div>
   </nav>
