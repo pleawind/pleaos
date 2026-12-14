@@ -21,7 +21,8 @@ Each folder in this repository is a separate implementation of PleaOS.
 
 - **Desktop** with the PleaOS wallpaper and the This PC, Browser and Images icons
 - **A browser window** with a title bar, toolbar and address bar, showing [ataernn.com](https://ataernn.com); a click on the page opens the site in a new tab
-- **Taskbar** in the same XP style as the Unity version, with the Start button, the open window and a blinking "under construction" notice
+- **A notice in the top-right corner:** a blinking "under construction", the PleaOS name, the version (v0.0.1 Alpha) and a note that it is still in development
+- **Taskbar** in the same XP style as the Unity version, with the Start button and the open window
 - **System tray** with the PleaGuard shield, Wi-Fi, sound, notifications and a live clock
 
 It uses the Unity version's art (wallpaper, icons, taskbar, tray and title bar buttons) and its sizes: everything is measured in the Unity scene's 1920 x 1080 units, so the page scales with the window like the Unity screen does.
