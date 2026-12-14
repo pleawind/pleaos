@@ -20,8 +20,8 @@ Each folder in this repository is a separate implementation of PleaOS.
 [`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:
 
 - **Desktop** with the PleaOS wallpaper and the This PC, Browser and Images icons
-- **A browser window** with a title bar, toolbar and address bar, showing [ataernn.com](https://ataernn.com); a click on the page opens the site in a new tab
-- **A notice in the top-right corner:** a blinking "under construction", the PleaOS name, the version (v0.0.1 Alpha) and a note that it is still in development
+- **A browser window** showing [ataernn.com](https://ataernn.com), which can be browsed inside it (Back, Forward and Home work). Drag it by the title bar; maximize it with the button or a double click. It cannot be minimized or closed
+- **A notice in the top-right corner, behind the window:** a blinking "under construction", the PleaOS name, the version (v0.0.1 Alpha) and a note that it is still in development
 - **Taskbar** in the same XP style as the Unity version, with the Start button and the open window
 - **System tray** with the PleaGuard shield, Wi-Fi, sound, notifications and a live clock
 

@@ -1,4 +1,4 @@
-<main class="desktop" [style.background-image]="'url(' + os('background.jpg') + ')'">
+<main #desktop class="desktop" [style.background-image]="'url(' + os('background.jpg') + ')'">
   <ul class="desktop-icons">
     @for (item of desktopIcons; track item.label) {
       <li class="desktop-icon">
@@ -8,34 +8,49 @@
     }
   </ul>
 
-  <section class="window" aria-label="Browser">
-    <header class="title-bar">
+  <section
+    #window
+    class="window"
+    aria-label="Browser"
+    [class.maximized]="maximized()"
+    [class.dragging]="dragging()"
+    [class.moved]="box() !== null"
+    [style.left.px]="maximized() ? null : box()?.x"
+    [style.top.px]="maximized() ? null : box()?.y"
+    [style.width.px]="maximized() ? null : box()?.w"
+    [style.height.px]="maximized() ? null : box()?.h"
+  >
+    <header class="title-bar" (pointerdown)="startDrag($event)" (dblclick)="toggleMaximize()">
       <span class="title">Browser</span>
       <span class="window-controls">
-        <button class="ctl" aria-label="Minimize">
+        <button class="ctl" disabled aria-label="Minimize">
           <img [src]="os('window/Glyph_Minimize.png')" alt="" />
         </button>
-        <button class="ctl" aria-label="Maximize">
-          <img [src]="os('window/Glyph_Maximize.png')" alt="" />
+        <button
+          class="ctl"
+          [attr.aria-label]="maximized() ? 'Restore' : 'Maximize'"
+          (click)="toggleMaximize()"
+        >
+          <img [src]="os(maximized() ? 'window/Glyph_Restore.png' : 'window/Glyph_Maximize.png')" alt="" />
         </button>
-        <button class="ctl ctl-close" aria-label="Close">
+        <button class="ctl ctl-close" disabled aria-label="Close">
           <img [src]="os('window/Glyph_Close.png')" alt="" />
         </button>
       </span>
     </header>
 
     <div class="toolbar">
-      <button class="tool" aria-label="Back">
+      <button class="tool" aria-label="Back" [disabled]="backSteps() === 0" (click)="back()">
         <img [src]="os('browser/Icon_Back.png')" alt="" />
       </button>
-      <button class="tool" aria-label="Forward">
+      <button class="tool" aria-label="Forward" [disabled]="forwardSteps() === 0" (click)="forward()">
         <img [src]="os('browser/Icon_Forward.png')" alt="" />
       </button>
-      <button class="tool" aria-label="Home">
+      <button class="tool" aria-label="Home" (click)="home()">
         <img [src]="os('browser/Icon_Home.png')" alt="" />
       </button>
       <div class="address">ataernn.com</div>
-      <button class="go" aria-label="Go">
+      <button class="go" aria-label="Go" (click)="home()">
         <img [src]="os('browser/Icon_Go.png')" alt="" />
       </button>
       <button class="tool" aria-label="Sound">
@@ -44,14 +59,7 @@
     </div>
 
     <div class="page">
-      <iframe class="site-frame" [src]="siteFrame" title="ataernn.com" tabindex="-1"></iframe>
-      <a
-        class="site-link"
-        [href]="siteUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open ataernn.com in a new tab"
-      ></a>
+      <iframe #frame class="site-frame" [src]="siteFrame" title="ataernn.com"></iframe>
     </div>
   </section>
 
@@ -65,7 +73,7 @@
     <span class="notice-note">Still in development. It may be unstable.</span>
   </aside>
 
-  <nav class="taskbar">
+  <nav #taskbar class="taskbar">
     <button class="start-button">
       <img [src]="os('icons/PleaOS_Logo.svg')" alt="" />
       <span>Start</span>

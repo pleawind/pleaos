@@ -72,11 +72,36 @@
   border-top: 0;
   border-radius: 4px 4px 0 0;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  z-index: 1;
+}
+
+/* Moved by hand: the place and size come from the code. */
+.window.moved {
+  right: auto;
+  bottom: auto;
+}
+
+/* Fills the desktop above the taskbar. */
+.window.maximized {
+  inset: 0 0 var(--taskbar-h) 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.window.maximized .title-bar {
+  border-radius: 0;
+}
+
+.dragging,
+.dragging * {
+  cursor: default;
+  user-select: none;
 }
 
 /* The focused title bar: the taskbar's picture in a brighter, paler tone of its blue. */
 .title-bar {
   flex: none;
+  touch-action: none;
   height: calc(40 * var(--u));
   margin: 0 -1px;
   padding: 0 calc(4 * var(--u)) 0 calc(12 * var(--u));
@@ -121,12 +146,21 @@
   height: 100%;
 }
 
-.ctl:hover {
+.ctl:hover:enabled {
   filter: brightness(1.12);
 }
 
-.ctl:active {
+.ctl:active:enabled {
   filter: brightness(0.9);
+}
+
+/* Minimize and Close: this window stays. */
+.ctl:disabled {
+  background-image: url('/os/window/Button_Disabled.png');
+}
+
+.ctl:disabled img {
+  opacity: 0.5;
 }
 
 /* ---------- Browser toolbar ---------- */
@@ -155,7 +189,11 @@
   height: calc(22 * var(--u));
 }
 
-.tool:hover {
+.tool:disabled img {
+  opacity: 0.35;
+}
+
+.tool:hover:enabled {
   background: url('/os/browser/ToolButton.png') center / 100% 100% no-repeat;
 }
 
@@ -207,11 +245,9 @@
   background: #fff;
 }
 
-/* Transparent layer over the frame: any click sends the visitor to the real site. */
-.site-link {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
+/* While a window is dragged the frame must not take the pointer. */
+.dragging .site-frame {
+  pointer-events: none;
 }
 
 /* ---------- Taskbar ---------- */
@@ -219,6 +255,7 @@
 /* 62 units tall like Unity's, its bottom 6 below the screen's edge. */
 .taskbar {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: calc(-6 * var(--u));
