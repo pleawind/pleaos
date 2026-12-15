@@ -1,15 +1,30 @@
-import { Component, DestroyRef, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { OsAssetPipe } from '../../core/os-asset';
+import { toAddress, toPageUrl } from './address';
 
 /**
- * The Browser app: a toolbar and the site in a frame, browsable inside it.
+ * The Browser app: a toolbar with an address bar, and the site in a frame, browsable
+ * inside it.
  *
- * The site is on another origin, so the frame's address and history cannot be read. The
- * page's own history holds the frame's steps too, so Back and Forward walk it, but only
- * the steps seen to be added (its length grew): Back never leaves PleaOS. After going
- * back and opening another page the length may stay the same; Forward then stays on but
- * does nothing.
+ * The site is on another origin, so the frame's address and history cannot be read:
+ *  - The address bar shows the last address opened from PleaOS; links followed inside the
+ *    site do not change it. Back and Forward bring back the address of their step.
+ *  - The page's own history holds the frame's steps too, so Back and Forward walk it, but
+ *    only the steps seen to be added (its length changed): Back never leaves PleaOS. After
+ *    going back one step and following a link the length stays the same; Forward then
+ *    stays on but does nothing.
+ *  - Some sites refuse to be shown in a frame; the real browser then shows its own error.
  */
 @Component({
   selector: 'app-browser',
@@ -18,10 +33,8 @@ import { OsAssetPipe } from '../../core/os-asset';
   styleUrl: './browser.css',
 })
 export class Browser {
-  /** The home page; Home and Go load it again. */
+  /** The home page: opened first, and again by Home. */
   readonly url = input.required<string>();
-  /** What the address bar shows. */
-  readonly address = input.required<string>();
 
   private readonly sanitizer = inject(DomSanitizer);
   private readonly frame = viewChild.required<ElementRef<HTMLIFrameElement>>('frame');
@@ -29,7 +42,14 @@ export class Browser {
   protected readonly frameUrl = computed(() => this.sanitizer.bypassSecurityTrustResourceUrl(this.url()));
   protected readonly backSteps = signal(0);
   protected readonly forwardSteps = signal(0);
+  /** What the address bar shows while it is not being typed in. */
+  protected readonly address = linkedSignal(() => toAddress(this.url()));
+
   private seenLength = history.length;
+  /** The address of each history step; the current one is at `backSteps`. */
+  private readonly addresses: string[] = [];
+  /** A page with another address was opened, and its history step is not seen yet. */
+  private opening = false;
 
   constructor() {
     const timer = setInterval(() => this.countSteps(), 300);
@@ -40,6 +60,7 @@ export class Browser {
     if (this.backSteps() === 0) return;
     this.backSteps.update((n) => n - 1);
     this.forwardSteps.update((n) => n + 1);
+    this.showStepAddress();
     history.back();
   }
 
@@ -47,19 +68,61 @@ export class Browser {
     if (this.forwardSteps() === 0) return;
     this.forwardSteps.update((n) => n - 1);
     this.backSteps.update((n) => n + 1);
+    this.showStepAddress();
     history.forward();
   }
 
   protected home(): void {
-    this.frame().nativeElement.src = this.url();
+    this.open(this.url());
+  }
+
+  /** Enter or Go: opens what is typed in the address bar. */
+  protected go(field: HTMLInputElement): void {
+    const url = toPageUrl(field.value);
+    if (url) this.open(url);
+    this.resetField(field);
+    field.blur();
+  }
+
+  /** Drops what was typed and shows the address of the page again. */
+  protected resetField(field: HTMLInputElement): void {
+    field.value = this.address();
+  }
+
+  /** The frame finished loading, so its history step, if any, is there by now. */
+  protected loaded(): void {
+    this.countSteps();
+    // One step back, then a new page: the new step took the old one's place, same length.
+    if (this.opening && this.forwardSteps() === 1) this.addSteps(1);
+    this.opening = false;
+    this.addresses[this.backSteps()] = this.address();
+  }
+
+  private open(url: string): void {
+    this.countSteps();
+    const address = toAddress(url);
+    this.opening = address !== this.address();
+    this.address.set(address);
+    this.frame().nativeElement.src = url;
+  }
+
+  private showStepAddress(): void {
+    this.opening = false;
+    this.address.set(this.addresses[this.backSteps()] ?? this.address());
   }
 
   private countSteps(): void {
     const length = history.length;
-    if (length > this.seenLength) {
-      this.backSteps.update((n) => n + length - this.seenLength);
-      this.forwardSteps.set(0);
-    }
+    // A new step drops the ones ahead of it.
+    if (length !== this.seenLength) this.addSteps(length - this.seenLength + this.forwardSteps());
     this.seenLength = length;
+  }
+
+  private addSteps(count: number): void {
+    this.opening = false;
+    this.addresses.length = Math.min(this.addresses.length, this.backSteps() + 1);
+    this.backSteps.update((n) => n + count);
+    this.forwardSteps.set(0);
+    this.addresses[this.backSteps()] = this.address();
   }
 }

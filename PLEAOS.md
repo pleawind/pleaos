@@ -173,7 +173,7 @@ desktop/
 window/
   os-window/                 Genel pencere: başlık, üç düğme, içine uygulama konur (ng-content)
 apps/
-  browser/                   Tarayıcı: araç çubuğu ve iframe (input: url, address)
+  browser/                   Tarayıcı: araç çubuğu ve iframe (input: url); address.ts: yazılanı adrese çevirir
 taskbar/
   taskbar/                   Başlat düğmesi, açık pencerelerin düğmeleri (input: items), tepsi
   tray/                      Tepsi simgeleri ve saat
@@ -197,13 +197,19 @@ kendi görünümü kendi `.css` dosyasında (Angular bileşen stilleri kapsüll�
 
 ### Tarayıcı (`Browser`)
 
-- Site başka bir alan adında: iframe'in adresi ve geçmişi okunamaz. Adres çubuğu sabit
-  `address` gösterir.
+- Site başka bir alan adında: iframe'in adresi ve geçmişi okunamaz. Adres çubuğu
+  PleaOS'tan açılan son adresi gösterir; site içinde tıklanan bağlantılar onu değiştirmez.
+  Geri / İleri o adımın adresini geri getirir.
+- Adres çubuğuna yazılır: Enter ya da Git açar, Esc vazgeçer. Nokta içeren boşluksuz yazı
+  adrestir (`https://` eklenir, `http` de `https` olur); gerisi Bing'de aranır (çerçevede
+  açılmaya izin veren arama motoru).
+- Bazı siteler (YouTube, GitHub, Google ana sayfası...) çerçevede açılmayı kendisi engeller;
+  gerçek tarayıcının hata sayfası görünür. Bu, sayfa tarafından aşılamaz ve algılanamaz.
 - Geri / İleri sayfanın kendi geçmişini yürür (iframe'in adımları da oradadır), ama sadece
   eklendiğini gördüğü adımları (geçmiş uzunluğu artınca). Böylece Geri PleaOS'tan çıkmaz.
-  Geri gidip başka sayfa açınca uzunluk artmayabilir; İleri o zaman açık kalır ama bir şey
-  yapmaz.
-- Ev ve Git ana sayfayı yeniden yükler.
+  Bir adım geri gidip site içinde bağlantıya tıklayınca uzunluk değişmez; İleri o zaman açık
+  kalır ama bir şey yapmaz.
+- Ev, ana sayfayı (`url`) açar.
 
 ### Yeni parça eklemek
 

@@ -43,13 +43,18 @@
   height: calc(26 * var(--u));
   margin-left: calc(12 * var(--u));
   padding: 0 calc(10 * var(--u));
-  display: flex;
-  align-items: center;
   color: #444;
+  font: inherit;
   font-size: calc(15 * var(--u));
-  white-space: nowrap;
-  overflow: hidden;
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
   border-image: url('/os/browser/AddressField.png') 14 fill / 4px stretch;
+  outline: none;
+}
+
+.address:focus {
+  color: #111;
 }
 
 .go {

@@ -8,8 +8,23 @@
   <button class="tool" aria-label="Home" (click)="home()">
     <img [src]="'browser/Icon_Home.png' | osAsset" alt="" />
   </button>
-  <div class="address">{{ address() }}</div>
-  <button class="go" aria-label="Go" (click)="home()">
+  <input
+    #field
+    class="address"
+    type="text"
+    inputmode="url"
+    enterkeyhint="go"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    aria-label="Address"
+    placeholder="Type a web address or search"
+    [value]="address()"
+    (focus)="field.select()"
+    (keydown.enter)="go(field)"
+    (keydown.escape)="resetField(field); field.blur()"
+  />
+  <button class="go" aria-label="Go" (click)="go(field)">
     <img [src]="'browser/Icon_Go.png' | osAsset" alt="" />
   </button>
   <button class="tool" aria-label="Sound">
@@ -18,5 +33,5 @@
 </div>
 
 <div class="page">
-  <iframe #frame class="site-frame" [src]="frameUrl()" [title]="address()"></iframe>
+  <iframe #frame class="site-frame" [src]="frameUrl()" [title]="address()" (load)="loaded()"></iframe>
 </div>

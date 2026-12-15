@@ -3,7 +3,7 @@
 <app-notice [version]="version" />
 
 <app-os-window class="browser-window" title="Browser" [minimizable]="false" [closable]="false">
-  <app-browser [url]="site.url" [address]="site.address" />
+  <app-browser [url]="homePage" />
 </app-os-window>
 
 <app-taskbar [items]="taskbarItems" />
