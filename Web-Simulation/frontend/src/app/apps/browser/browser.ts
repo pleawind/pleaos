@@ -11,15 +11,16 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { OsAssetPipe } from '../../core/os-asset';
-import { toAddress, toPageUrl } from './address';
+import { reportedUrl, toAddress, toPageUrl } from './address';
 
 /**
  * The Browser app: a toolbar with an address bar, and the site in a frame, browsable
  * inside it.
  *
  * The site is on another origin, so the frame's address and history cannot be read:
- *  - The address bar shows the last address opened from PleaOS; links followed inside the
- *    site do not change it. Back and Forward bring back the address of their step.
+ *  - The address bar shows the last address opened from PleaOS. Links followed inside the
+ *    site change it only if the site reports its address itself (see `pageReported`).
+ *    Back and Forward bring back the address of their step.
  *  - The page's own history holds the frame's steps too, so Back and Forward walk it, but
  *    only the steps seen to be added (its length changed): Back never leaves PleaOS. After
  *    going back one step and following a link the length stays the same; Forward then
@@ -32,6 +33,7 @@ import { toAddress, toPageUrl } from './address';
   imports: [OsAssetPipe],
   templateUrl: './browser.html',
   styleUrl: './browser.css',
+  host: { '(window:message)': 'pageReported($event)' },
 })
 export class Browser {
   /** The home page: opened first, and again by Home. */
@@ -99,6 +101,19 @@ export class Browser {
     if (this.opening && this.forwardSteps() === 1) this.addSteps(1);
     this.opening = false;
     this.addresses[this.backSteps()] = this.address();
+  }
+
+  /** The site in the frame told its address: after a link or a step inside it. */
+  protected pageReported(event: MessageEvent): void {
+    if (event.source !== this.frame().nativeElement.contentWindow) return;
+    const url = reportedUrl(event);
+    if (!url) return;
+    this.address.set(toAddress(url));
+    // The history step may be seen a little later than the message; then it gets the address.
+    setTimeout(() => {
+      this.countSteps();
+      if (!this.opening) this.addresses[this.backSteps()] = this.address();
+    }, 300);
   }
 
   private open(url: string): void {

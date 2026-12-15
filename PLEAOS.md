@@ -198,7 +198,10 @@ kendi görünümü kendi `.css` dosyasında (Angular bileşen stilleri kapsüll�
 ### Tarayıcı (`Browser`)
 
 - Site başka bir alan adında: iframe'in adresi ve geçmişi okunamaz. Adres çubuğu
-  PleaOS'tan açılan son adresi gösterir; site içinde tıklanan bağlantılar onu değiştirmez.
+  PleaOS'tan açılan son adresi gösterir; site içinde tıklanan bağlantılar onu
+  ancak site adresini kendisi bildirirse değiştirir: `{ type: 'pleaos:address', url }` mesajı
+  (sitenin `index.html`'ine konacak kod `Web-Simulation/README.md`'de). Site sadece kendi
+  alan adını bildirebilir, başka bir sitenin adını gösteremez.
   Geri / İleri o adımın adresini geri getirir.
 - Adres çubuğuna yazılır: Enter ya da Git açar, Esc vazgeçer. Nokta içeren boşluksuz yazı
   adrestir (`https://` eklenir, `http` de `https` olur); gerisi Bing'de aranır (çerçevede

@@ -34,5 +34,22 @@ src/app/
 
 Sizes are in the Unity scene's units: `--u` is one unit of its 1920 x 1080 screen (`src/styles.css`).
 
+## Address bar of the Browser app
+
+A browser does not let PleaOS see which page a site in the window is on, so links followed inside a site do not change the address bar. A site can report its address itself; add this to the `<head>` of its pages:
+
+```html
+<script>
+  if (window.parent !== window) {
+    const tell = () => window.parent.postMessage({ type: 'pleaos:address', url: location.href }, '*');
+    window.addEventListener('pageshow', tell);
+    window.addEventListener('popstate', tell);
+    window.navigation?.addEventListener('currententrychange', tell);
+  }
+</script>
+```
+
+PleaOS accepts only addresses on the site's own domain.
+
 ---
 *Check back later for updates once the main Unity build reaches its next milestone.*

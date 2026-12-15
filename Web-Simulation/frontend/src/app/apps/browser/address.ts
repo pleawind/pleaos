@@ -23,3 +23,15 @@ export function toPageUrl(typed: string): string | null {
 export function toAddress(url: string): string {
   return url.replace(/^https:\/\//, '').replace(/^([^/?#]+)\/$/, '$1');
 }
+
+/**
+ * The address a site in the frame reports with a `{ type: 'pleaos:address', url }` message,
+ * or null for any other message. A site can only report its own pages, so it cannot make
+ * the address bar show another site's name.
+ */
+export function reportedUrl(event: MessageEvent): string | null {
+  const { type, url } = event.data ?? {};
+  if (type !== 'pleaos:address' || typeof url !== 'string' || !URL.canParse(url)) return null;
+  const page = new URL(url);
+  return page.protocol === 'https:' && page.origin === event.origin ? page.href : null;
+}
