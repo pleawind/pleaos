@@ -1,3 +1,3 @@
-Last updated: 15.12.2026 21:21
+Last updated: 15.12.2026 21:28
 
-Browser notes: A new Turkish notes file (BROWSER.md) lists the known problems of the web simulation's Browser, such as sites that refuse to open inside the window. It also describes a possible browser extension that could solve most of them. The extension is only an idea for now; nothing changes in the simulation itself.
+Browser notes: The notes on the web simulation's Browser (BROWSER.md) moved into the Web-Simulation folder. They now also cover why PleaOS can't tell on its own that a site refused to open, and an address that opens Google's home page inside the window. Nothing changes in the simulation itself.

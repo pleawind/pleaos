@@ -214,7 +214,7 @@ kendi görünümü kendi `.css` dosyasında (Angular bileşen stilleri kapsüll�
   Bir adım geri gidip site içinde bağlantıya tıklayınca uzunluk değişmez; İleri o zaman açık
   kalır ama bir şey yapmaz.
 - Ev, ana sayfayı (`url`) açar.
-- Bilinen sorunlar ve bekleyen eklenti fikri: `BROWSER.md`.
+- Bilinen sorunlar ve bekleyen eklenti fikri: `Web-Simulation/BROWSER.md`.
 
 ### Yeni parça eklemek
 

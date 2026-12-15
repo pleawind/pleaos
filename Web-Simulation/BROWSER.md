@@ -10,7 +10,7 @@ Gerçek tarayıcı güvenlik için PleaOS'un o sitenin içine bakmasına izin ve
 
 | # | Sorun | Neden | Şimdiki durum | Eklenti çözer mi? |
 |---|---|---|---|---|
-| 1 | YouTube, GitHub, Google ana sayfası gibi siteler açılmıyor, hata simgesi çıkıyor | Site, çerçevede gösterilmeyi yasaklıyor (`X-Frame-Options`, CSP `frame-ancestors`) | "Yeni sekmede aç" düğmesi var | Çoğunda evet |
+| 1 | YouTube, GitHub, Google ana sayfası gibi siteler açılmıyor, hata simgesi çıkıyor | Site, çerçevede gösterilmeyi yasaklıyor (`X-Frame-Options`, CSP `frame-ancestors`) | "Yeni sekmede aç" düğmesi var. Google ana sayfası `google.com/webhp?igu=1` adresiyle açılıyor (resmî değil, kapanabilir) | Çoğunda evet |
 | 2 | Site içinde bağlantıya tıklayınca adres çubuğu değişmiyor; "yeni sekmede aç" da eski adresi açıyor | iframe'in adresi okunamıyor | Site adresini kendisi bildirirse değişiyor (kod `Web-Simulation/README.md`'de) | Evet |
 | 3 | Sitenin açılmadığını PleaOS anlayamıyor, kendi hata sayfasını gösteremiyor | Engellenen sayfa da "yüklendi" sayılıyor | Gerçek tarayıcının hata sayfası görünüyor | Evet |
 | 4 | Bir adım geri gidip site içinde bağlantıya tıklayınca İleri açık kalıyor ama bir şey yapmıyor | Geçmişin sadece uzunluğu görülüyor, o da değişmiyor | Duruyor | Evet |
@@ -45,6 +45,20 @@ Dikkat edilecekler:
   ve kullanıcıyı ürkütebilir.
 - Sadece kuranlarda çalışır. Telefondaki Chrome'da eklenti yok. Bu yüzden PleaOS eklentisiz
   de şimdiki gibi çalışmaya devam etmeli.
+
+## Ertelenen: "neden açılmadı" şeridi
+
+İstenen: site açılmayınca pencerenin altında kısa bir açıklama ve "yeni sekmede aç" düğmesi.
+15.12.2026'da denendi, vazgeçildi: PleaOS sitenin açılıp açılmadığını göremediği için (3)
+otomatik kontrol yapılamıyor. Eklentisiz yollar:
+
+- **Elle tutulan liste:** reddettiği bilinen siteler (Google, YouTube, GitHub...) için kesin
+  yazı. Liste eskir; listede olmayan sitelerde ancak "Sayfa görünmüyor mu?" denebilir ve bu,
+  düzgün açılan sitelerde de çıkar. Arama sonucundan gidilen siteyi de göremez.
+- **Küçük bir sunucu işlevi:** sitenin başlıklarına bakıp söyler. Sunucu ister ve yazılan
+  adresler bizim sunucumuza gider.
+
+Eklenti yapılırsa hatayı doğrudan görür; şerit o zaman eklenmeli.
 
 ## Elenen yol
 
