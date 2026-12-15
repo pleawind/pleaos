@@ -204,7 +204,8 @@ kendi görünümü kendi `.css` dosyasında (Angular bileşen stilleri kapsüll�
   adrestir (`https://` eklenir, `http` de `https` olur); gerisi Bing'de aranır (çerçevede
   açılmaya izin veren arama motoru).
 - Bazı siteler (YouTube, GitHub, Google ana sayfası...) çerçevede açılmayı kendisi engeller;
-  gerçek tarayıcının hata sayfası görünür. Bu, sayfa tarafından aşılamaz ve algılanamaz.
+  gerçek tarayıcının hata sayfası görünür. Bu, sayfa tarafından aşılamaz ve algılanamaz. "Yeni
+  sekmede aç" düğmesi adres çubuğundaki sayfayı gerçek tarayıcıda açar.
 - Geri / İleri sayfanın kendi geçmişini yürür (iframe'in adımları da oradadır), ama sadece
   eklendiğini gördüğü adımları (geçmiş uzunluğu artınca). Böylece Geri PleaOS'tan çıkmaz.
   Bir adım geri gidip site içinde bağlantıya tıklayınca uzunluk değişmez; İleri o zaman açık

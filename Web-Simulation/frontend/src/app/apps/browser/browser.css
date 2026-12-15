@@ -33,7 +33,7 @@
   opacity: 0.35;
 }
 
-.tool:hover:enabled {
+.tool:hover:not(:disabled) {
   background: url('/os/browser/ToolButton.png') center / 100% 100% no-repeat;
 }
 

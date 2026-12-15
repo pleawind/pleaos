@@ -25,6 +25,7 @@ import { toAddress, toPageUrl } from './address';
  *    going back one step and following a link the length stays the same; Forward then
  *    stays on but does nothing.
  *  - Some sites refuse to be shown in a frame; the real browser then shows its own error.
+ *    The new tab button opens them outside PleaOS.
  */
 @Component({
   selector: 'app-browser',
@@ -44,6 +45,8 @@ export class Browser {
   protected readonly forwardSteps = signal(0);
   /** What the address bar shows while it is not being typed in. */
   protected readonly address = linkedSignal(() => toAddress(this.url()));
+  /** The same page for the real browser: the way to open sites that refuse the frame. */
+  protected readonly pageUrl = computed(() => `https://${this.address()}`);
 
   private seenLength = history.length;
   /** The address of each history step; the current one is at `backSteps`. */

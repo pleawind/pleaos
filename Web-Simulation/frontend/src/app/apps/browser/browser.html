@@ -27,6 +27,16 @@
   <button class="go" aria-label="Go" (click)="go(field)">
     <img [src]="'browser/Icon_Go.png' | osAsset" alt="" />
   </button>
+  <a
+    class="tool"
+    aria-label="Open in a new tab"
+    title="Open in a new tab"
+    target="_blank"
+    rel="noopener"
+    [href]="pageUrl()"
+  >
+    <img [src]="'browser/Icon_NewTab.svg' | osAsset" alt="" />
+  </a>
   <button class="tool" aria-label="Sound">
     <img [src]="'browser/Icon_Sound.png' | osAsset" alt="" />
   </button>
