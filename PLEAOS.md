@@ -37,18 +37,10 @@ Kökteki dosyalar:
 Amaç öğrenmek: kodu kullanıcı kendisi yazar, Claude öğretmen gibi adım adım anlatır, kontrol
 eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine geçilmez.
 
-- **Kararlar:** C + Assembly, 32-bit x86, QEMU. Önce kernel, kendi bootloader'ımız 2. adımdan
-  sonra; o zamana kadar QEMU `-kernel` / GRUB (Multiboot). Diskte önce MBR, sonra istenirse GPT.
-- **`kernel/`**: `entry.asm` (giriş noktası, stack), `kernel.c` (`kernel_main` ve VGA'ya
-  yazanlar: `clear_screen`, `print_at`, `print_centered`; imleci hatırlayan `put_char` / `print` /
-  `print_int`, ekran dolunca `scroll`; `outb` ile serial port'a `serial_print`), `linker.ld` (bellek yerleşimi, 1 MiB), `Makefile` (`make`, `make run`, `make debug`, `make clean`).
-  **`boot/`**: ileride bootloader.
-- **Yol haritası:** 1) boot ve ilk yazı 2) terminal ve debug 3) interrupt'lar 4) timer ve
-  klavye 5) bellek yönetimi 6) süreçler ve scheduler.
-- **Durum:** 1. kilometre taşı bitti (boot, stack, C'ye geçiş, ekrana metin). 2. bitti:
-  temizleme, ortalama, imleç, kaydırma, uzun satır, sayı yazdırma, serial port ve GDB
-  (`make debug`, port 1234). Sırada `boot/`: kendi bootloader'ımız. Serial port'un hız ayarı ve hazır olmasını bekleme yok; QEMU'da gerekmiyor,
-  gerçek bilgisayarda gerekecek.
+- **`Real-OS/PLEAOS.md`**: kararlar, dosyalar, fonksiyonlar, çalıştırma. Real-OS'ta bir şey
+  değiştirmeden önce orası okunur.
+- **`Real-OS/progress.md`**: yol haritası, biten ve sıradaki adımlar, bilinen eksikler;
+  İngilizce ve Türkçe. Her adımda iki dilde de güncellenir.
 
 ## Unity simülasyonu
 
