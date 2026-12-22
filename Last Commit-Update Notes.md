@@ -1,3 +1,3 @@
-Last updated: 15.12.2026 21:28
+Last updated: 22.12.2026 16:48
 
-Browser notes: The notes on the web simulation's Browser (BROWSER.md) moved into the Web-Simulation folder. They now also cover why PleaOS can't tell on its own that a site refused to open, and an address that opens Google's home page inside the window. Nothing changes in the simulation itself.
+Real-OS: A new folder for the real PleaOS, an operating system that will start a computer by itself, without Windows or Linux underneath. It is a learning project and is only being set up for now, so there is nothing to run yet. The Unity and web simulations are unchanged.
