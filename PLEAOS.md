@@ -39,11 +39,13 @@ eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine g
 
 - **Kararlar:** C + Assembly, 32-bit x86, QEMU. Önce kernel, kendi bootloader'ımız 2. adımdan
   sonra; o zamana kadar QEMU `-kernel` / GRUB (Multiboot). Diskte önce MBR, sonra istenirse GPT.
-- **`kernel/`**: `entry.asm` (giriş noktası), `linker.ld` (bellek yerleşimi, 1 MiB).
+- **`kernel/`**: `entry.asm` (giriş noktası, stack), `kernel.c` (`kernel_main`, VGA'ya yazan
+  `print_at`), `linker.ld` (bellek yerleşimi, 1 MiB), `Makefile` (`make`, `make run`, `make clean`).
   **`boot/`**: ileride bootloader.
 - **Yol haritası:** 1) boot ve ilk yazı 2) terminal ve debug 3) interrupt'lar 4) timer ve
   klavye 5) bellek yönetimi 6) süreçler ve scheduler.
-- **Durum:** 1.1 bitti (ekrana "OK"). Sırada 1.2: stack kurup C koduna geçmek.
+- **Durum:** 1. kilometre taşı bitti (boot, stack, C'ye geçiş, ekrana metin). Sırada 2:
+  terminal, `clear_screen` ile başlıyor.
 
 ## Unity simülasyonu
 

@@ -1,3 +1,5 @@
-Last updated: 22.12.2026 17:15
+Last updated: 22.12.2026 19:07
 
-Real-OS: The real PleaOS starts for the first time. Its kernel runs in QEMU without another operating system underneath and writes a green "OK" in the top left corner of the screen. That is all it does for now. The Unity and web simulations are unchanged.
+Real-OS: The kernel now writes whole lines of text. When it starts, "Welcome to PleaOS!" and a short status message appear in color on a blue background, next to the "OK!" from before.
+
+Real-OS, running it: One command, `make run`, now builds the kernel and opens it in QEMU.
