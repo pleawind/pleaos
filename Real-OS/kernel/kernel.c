@@ -12,6 +12,6 @@ static void print_at(int row, int col, unsigned char color, const char *text)
 
 void kernel_main(void)
 {
-    print_at(1, 0, 0x1E, "PleaOS");
+    print_at(2, 37, 0x1E, "PleaOS");
     print_at(3, 10, 0x1A, "Welcome to PleaOS! Everything is OK for now. Kernel halted.");
 }

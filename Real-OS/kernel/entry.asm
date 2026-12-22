@@ -18,9 +18,6 @@ global _start
 extern kernel_main
 _start:
     mov esp, stack_top          ; set up the stack
-    mov word [0xB8000], 0x2F4F  ; 'O', white on green
-    mov word [0xB8002], 0x2F4B  ; 'K', white on green
-    mov word [0xB8004], 0x4F21  ; '!', white on red
     call kernel_main            ; jump into C
 
 .hang:
