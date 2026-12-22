@@ -78,3 +78,4 @@ void kernel_main(void)
     print(0x1F, "Hello ");
     print(0x1F, "World\n");
     print(0x1F, "Second line");
+}
