@@ -1,5 +1,5 @@
-Last updated: 22.12.2026 19:07
+Last updated: 22.12.2026 20:08
 
-Real-OS: The kernel now writes whole lines of text. When it starts, "Welcome to PleaOS!" and a short status message appear in color on a blue background, next to the "OK!" from before.
+Real-OS, screen: The kernel clears the screen when it starts, so the leftover BIOS text is gone and everything is on a blue background. The title and the welcome message are centered.
 
-Real-OS, running it: One command, `make run`, now builds the kernel and opens it in QEMU.
+Real-OS, text: New text continues where the last one ended, like in a terminal, and when the screen is full the lines scroll up.

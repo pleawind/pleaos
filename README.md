@@ -17,7 +17,7 @@ Each folder in this repository is a separate implementation of PleaOS.
 
 ## Real OS
 
-`Real-OS/` is PleaOS as a real operating system: it runs directly on the computer (bare metal, 32-bit x86), without Windows or Linux underneath. It is a learning project written from scratch in C and Assembly, and it is at an early stage: the kernel starts in QEMU, sets up its stack, moves from Assembly to C and writes a welcome message on the screen.
+`Real-OS/` is PleaOS as a real operating system: it runs directly on the computer (bare metal, 32-bit x86), without Windows or Linux underneath. It is a learning project written from scratch in C and Assembly, and it is at an early stage: the kernel starts in QEMU, sets up its stack, moves from Assembly to C, clears the screen and prints text that continues where it left off and scrolls when the screen is full.
 
 Running it needs `nasm`, `gcc`, `ld` (binutils), `make` and QEMU:
 

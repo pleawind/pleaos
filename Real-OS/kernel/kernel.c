@@ -1,6 +1,13 @@
 #define VGA_WIDTH 80
+#define VGA_HEIGHT 25
 
 static volatile unsigned short *const vga = (volatile unsigned short *)0xB8000;
+
+static void clear_screen(unsigned char color)
+{
+    for (int i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++)
+        vga[i] = (unsigned short)(color << 8 | ' ');
+}
 
 static void print_at(int row, int col, unsigned char color, const char *text)
 {
@@ -10,8 +17,70 @@ static void print_at(int row, int col, unsigned char color, const char *text)
         vga[pos + i] = (unsigned short)(color << 8 | text[i]);
 }
 
+static int str_length(const char *text)
+{
+    int length = 0;
+
+    while (text[length] != '\0')
+        length++;
+
+    return length;
+}
+
+static void print_centered(int row, unsigned char color, const char *text)
+{
+    int col = (VGA_WIDTH - str_length(text)) / 2;
+    print_at(row, col, color, text);
+}
+
+static int cursor_row = 6;
+static int cursor_col = 0;
+
+static void scroll(unsigned char color)
+{
+    // move every row up by one
+    for (int i = 0; i < VGA_WIDTH * (VGA_HEIGHT - 1); i++)
+        vga[i] = vga[i + VGA_WIDTH];
+
+    // clear the last row
+    for (int i = VGA_WIDTH * (VGA_HEIGHT - 1); i < VGA_WIDTH * VGA_HEIGHT; i++)
+        vga[i] = (unsigned short)(color << 8 | ' ');
+
+    cursor_row = VGA_HEIGHT - 1;
+}
+
+static void put_char(unsigned char color, char c)
+{
+    if (c == '\n') {
+        cursor_row++;
+        cursor_col = 0;
+         if (cursor_row == VGA_HEIGHT)
+            scroll(color);
+        return;
+    }
+
+    vga[cursor_row * VGA_WIDTH + cursor_col] = (unsigned short)(color << 8 | c);
+    cursor_col++;
+}
+
+static void print(unsigned char color, const char *text)
+{
+    for (int i = 0; text[i] != '\0'; i++)
+        put_char(color, text[i]);
+}
+
 void kernel_main(void)
 {
-    print_at(2, 37, 0x1E, "PleaOS");
-    print_at(3, 10, 0x1A, "Welcome to PleaOS! Everything is OK for now. Kernel halted.");
+    clear_screen(0x1F);
+    print_centered(2, 0x1E, "PleaOS");
+    print_centered(3, 0x1A, "Welcome to PleaOS!");
+    print_centered(4, 0x1A, "Everything is OK for now. Kernel halted.");
+    print(0x1F, "Hello ");
+    print(0x1F, "World\n");
+    print(0x1F, "Second line");
+    for (int i = 0; i < 30; i++) {
+        put_char(0x1F, (char)('A' + i % 26));
+        put_char(0x1F, '\n');
+    }
+    print(0x1F, "END");
 }
