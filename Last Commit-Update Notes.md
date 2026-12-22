@@ -1,5 +1,3 @@
-Last updated: 22.12.2026 21:22
+Last updated: 22.12.2026 21:39
 
-Real-OS, bootloader: PleaOS now starts entirely on its own. Its bootloader is started from the disk, loads the kernel and hands over to it; no other program is needed in between. To run it: `make run` in Real-OS/boot.
-
-Real-OS, text: The kernel can print numbers in hexadecimal too.
+Web simulation notes: The web simulation now has its own Turkish notes file (Web-Simulation/PLEAOS.md), like Real-OS does. The main PLEAOS.md keeps the shared rules and the Unity part, and points to it. Nothing changes in the simulations themselves.
