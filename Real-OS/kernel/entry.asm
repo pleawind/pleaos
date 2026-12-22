@@ -20,7 +20,16 @@ stack_top:
 section .text
 global _start
 extern kernel_main
+extern bss_start
+extern bss_end
 _start:
+    cld
+    mov edi, bss_start          ; fill .bss with zeros
+    mov ecx, bss_end
+    sub ecx, edi                ; how many bytes
+    mov al, 0
+    rep stosb
+
     mov esp, stack_top          ; set up the stack
     call kernel_main            ; jump into C
 

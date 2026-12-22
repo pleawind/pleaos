@@ -20,17 +20,18 @@ Each folder in this repository is a separate implementation of PleaOS.
 
 `Real-OS/` is PleaOS as a real operating system: it runs directly on the computer (bare metal, 32-bit x86), without Windows or Linux underneath. It is a learning project written from scratch in C and Assembly, and it is at an early stage. For now it runs in QEMU:
 
+- **Bootloader:** its own; the BIOS starts it from the disk, it loads the kernel, switches the CPU to 32-bit mode and hands over
 - **Start:** the kernel sets up its own stack and moves from Assembly to C
 - **Screen:** colored text and numbers, centered titles, long lines that wrap, and scrolling when the screen is full
 - **Serial port:** messages that show up in the terminal that started QEMU
 - **Debugging:** `make debug` starts the kernel paused, ready for GDB
 
-Its own bootloader comes next. What is done and what is planned is in [`progress.md`](Real-OS/progress.md) (English and Turkish); how it works inside is in [`PLEAOS.md`](Real-OS/PLEAOS.md) (Turkish).
+Interrupts come next. What is done and what is planned is in [`progress.md`](Real-OS/progress.md) (English and Turkish); how it works inside is in [`PLEAOS.md`](Real-OS/PLEAOS.md) (Turkish).
 
 Running it needs `nasm`, `gcc`, `ld` (binutils), `make` and QEMU:
 
 ```bash
-cd Real-OS/kernel
+cd Real-OS/boot
 make run
 ```
 

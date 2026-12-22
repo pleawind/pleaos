@@ -113,6 +113,30 @@ static void print_int(unsigned char color, unsigned int number)
     }
 }
 
+/** Prints an unsigned number in hexadecimal. */
+static void print_hex(unsigned char color, unsigned int number)
+{
+    char digits[8];                         // 32 bits = at most 8 hex digits
+    int count = 0;
+
+    do {
+        unsigned int digit = number % 16;   // the remainder
+
+        if (digit < 10)
+            digits[count] = (char)('0' + digit);
+        else
+            digits[count] = (char)('A' + digit - 10);
+
+        number = number / 16;
+        count++;
+    } while (number != 0);
+
+    while (count > 0) {                     // read backwards
+        count--;
+        put_char(color, digits[count]);
+    }
+}
+
 void kernel_main(void)
 {
     clear_screen(0x1F);
@@ -124,5 +148,7 @@ void kernel_main(void)
     print(0x1F, "Second line");
     print(0x1F, "\nNumber: ");
     print_int(0x1F, 42);
+    print(0x1F, "\nHex: ");
+    print_hex(0x1F, 255);
     serial_print("Hello from PleaOS kernel!\n");
 }

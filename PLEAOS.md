@@ -37,6 +37,10 @@ Kökteki dosyalar:
 Amaç öğrenmek: kodu kullanıcı kendisi yazar, Claude öğretmen gibi adım adım anlatır, kontrol
 eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine geçilmez.
 
+**Anlatım biçimi** (kullanıcının isteği, 22.12.2026): Büyük blokları açıklamadan yapıştırtmak da,
+"kendin yaz" deyip yalnız bırakmak da olmuyor. Kod küçük parçalar hâlinde, her parça doğrudan ve
+sade açıklanarak, sayılarla örneklenerek verilir.
+
 - **`Real-OS/PLEAOS.md`**: kararlar, dosyalar, fonksiyonlar, çalıştırma. Real-OS'ta bir şey
   değiştirmeden önce orası okunur.
 - **`Real-OS/progress.md`**: yol haritası, biten ve sıradaki adımlar, bilinen eksikler;
