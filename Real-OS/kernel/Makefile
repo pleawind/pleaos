@@ -10,7 +10,7 @@ kernel.o: kernel.c
 	gcc $(CFLAGS) -c kernel.c -o kernel.o
 
 run: kernel.elf
-	qemu-system-i386 -kernel kernel.elf
+	qemu-system-i386 -kernel kernel.elf -serial stdio
 
 clean:
 	rm -f *.o kernel.elf

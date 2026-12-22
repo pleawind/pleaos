@@ -40,14 +40,15 @@ eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine g
 - **Kararlar:** C + Assembly, 32-bit x86, QEMU. Önce kernel, kendi bootloader'ımız 2. adımdan
   sonra; o zamana kadar QEMU `-kernel` / GRUB (Multiboot). Diskte önce MBR, sonra istenirse GPT.
 - **`kernel/`**: `entry.asm` (giriş noktası, stack), `kernel.c` (`kernel_main` ve VGA'ya
-  yazanlar: `clear_screen`, `print_at`, `print_centered`; imleci hatırlayan `put_char` / `print`,
-  ekran dolunca `scroll`), `linker.ld` (bellek yerleşimi, 1 MiB), `Makefile` (`make`, `make run`, `make clean`).
+  yazanlar: `clear_screen`, `print_at`, `print_centered`; imleci hatırlayan `put_char` / `print` /
+  `print_int`, ekran dolunca `scroll`; `outb` ile serial port'a `serial_print`), `linker.ld` (bellek yerleşimi, 1 MiB), `Makefile` (`make`, `make run`, `make clean`).
   **`boot/`**: ileride bootloader.
 - **Yol haritası:** 1) boot ve ilk yazı 2) terminal ve debug 3) interrupt'lar 4) timer ve
   klavye 5) bellek yönetimi 6) süreçler ve scheduler.
 - **Durum:** 1. kilometre taşı bitti (boot, stack, C'ye geçiş, ekrana metin). 2. sürüyor:
-  temizleme, ortalama, imleç, `\n` ve kaydırma tamam. Kalan: 80 sütunu aşan satır, sayı
-  yazdırma (`printf`), serial port, GDB.
+  temizleme, ortalama, imleç, kaydırma, uzun satır, sayı yazdırma ve serial port tamam.
+  Kalan: GDB. Serial port'un hız ayarı ve hazır olmasını bekleme yok; QEMU'da gerekmiyor,
+  gerçek bilgisayarda gerekecek.
 
 ## Unity simülasyonu
 

@@ -9,6 +9,17 @@ static void clear_screen(unsigned char color)
         vga[i] = (unsigned short)(color << 8 | ' ');
 }
 
+static void outb(unsigned short port, unsigned char value)
+{
+    __asm__ volatile ("outb %0, %1" : : "a"(value), "Nd"(port));
+}
+
+static void serial_print(const char *text)
+{
+    for (int i = 0; text[i] != '\0'; i++)
+        outb(0x3F8, (unsigned char)text[i]);
+}
+
 static void print_at(int row, int col, unsigned char color, const char *text)
 {
     int pos = row * VGA_WIDTH + col;
@@ -61,12 +72,31 @@ static void put_char(unsigned char color, char c)
 
     vga[cursor_row * VGA_WIDTH + cursor_col] = (unsigned short)(color << 8 | c);
     cursor_col++;
+    if (cursor_col == VGA_WIDTH)
+        put_char(color, '\n');
 }
 
 static void print(unsigned char color, const char *text)
 {
     for (int i = 0; text[i] != '\0'; i++)
         put_char(color, text[i]);
+}
+
+static void print_int(unsigned char color, unsigned int number)
+{
+    char digits[10];
+    int count = 0;
+
+    do {
+        digits[count] = (char)('0' + number % 10);  // last digit
+        number = number / 10;                       // drop it
+        count++;
+    } while (number != 0);
+
+    while (count > 0) {
+        count--;
+        put_char(color, digits[count]);             // read backwards
+    }
 }
 
 void kernel_main(void)
@@ -78,4 +108,7 @@ void kernel_main(void)
     print(0x1F, "Hello ");
     print(0x1F, "World\n");
     print(0x1F, "Second line");
+    print(0x1F, "\nNumber: ");
+    print_int(0x1F, 42);
+    serial_print("Hello from PleaOS kernel!\n");
 }
