@@ -15,6 +15,19 @@ Each folder in this repository is a separate implementation of PleaOS.
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
 | [`Web-Simulation/`](Web-Simulation/README.md) | Angular | Suspended Temporarily |
 
+## Real OS
+
+`Real-OS/` is PleaOS as a real operating system: it runs directly on the computer (bare metal, 32-bit x86), without Windows or Linux underneath. It is a learning project written from scratch in C and Assembly, and it is at its very first step: the kernel starts in QEMU and writes "OK" on the screen.
+
+Running it needs `nasm`, `ld` (binutils) and QEMU:
+
+```bash
+cd Real-OS/kernel
+nasm -f elf32 entry.asm -o entry.o
+ld -m elf_i386 -T linker.ld entry.o -o kernel.elf
+qemu-system-i386 -kernel kernel.elf
+```
+
 ## Web Simulation
 
 [`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:

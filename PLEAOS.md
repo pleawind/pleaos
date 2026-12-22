@@ -3,7 +3,7 @@
 Bu dosya projenin özeti: bir şeyi değiştirmeden önce burası okunur, kodu baştan okumak
 gerekmesin diye. Bir özellik eklenince ya da bir karar değişince burası da güncellenir.
 
-Son güncelleme: 14.12.2026
+Son güncelleme: 22.12.2026
 
 ## Depo
 
@@ -11,6 +11,7 @@ Son güncelleme: 14.12.2026
 | --- | --- | --- |
 | `Unity-Simulation/` | Asıl PleaOS: Unity 6000.5.3f1 projesi | Geliştiriliyor |
 | `Web-Simulation/frontend/` | Tarayıcıdaki PleaOS: Angular 22 | Geçici olarak askıda, ama vitrin olarak yayında (Vercel) |
+| `Real-OS/` | Gerçek işletim sistemi: 32-bit x86, C + Assembly | Öğrenme projesi, başlangıçta |
 
 Kökteki dosyalar:
 
@@ -30,6 +31,19 @@ Kökteki dosyalar:
   komutları ona bırakılır.
 - **Web tarafında her şey `app.ts`'e yazılmaz.** Her parça kendi klasöründe, kendi
   `.ts` / `.html` / `.css` dosyasıyla (aşağıda "Web simülasyonu").
+
+## Real-OS
+
+Amaç öğrenmek: kodu kullanıcı kendisi yazar, Claude öğretmen gibi adım adım anlatır, kontrol
+eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine geçilmez.
+
+- **Kararlar:** C + Assembly, 32-bit x86, QEMU. Önce kernel, kendi bootloader'ımız 2. adımdan
+  sonra; o zamana kadar QEMU `-kernel` / GRUB (Multiboot). Diskte önce MBR, sonra istenirse GPT.
+- **`kernel/`**: `entry.asm` (giriş noktası), `linker.ld` (bellek yerleşimi, 1 MiB).
+  **`boot/`**: ileride bootloader.
+- **Yol haritası:** 1) boot ve ilk yazı 2) terminal ve debug 3) interrupt'lar 4) timer ve
+  klavye 5) bellek yönetimi 6) süreçler ve scheduler.
+- **Durum:** 1.1 bitti (ekrana "OK"). Sırada 1.2: stack kurup C koduna geçmek.
 
 ## Unity simülasyonu
 

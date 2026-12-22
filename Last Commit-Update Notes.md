@@ -1,3 +1,3 @@
-Last updated: 22.12.2026 16:48
+Last updated: 22.12.2026 17:15
 
-Real-OS: A new folder for the real PleaOS, an operating system that will start a computer by itself, without Windows or Linux underneath. It is a learning project and is only being set up for now, so there is nothing to run yet. The Unity and web simulations are unchanged.
+Real-OS: The real PleaOS starts for the first time. Its kernel runs in QEMU without another operating system underneath and writes a green "OK" in the top left corner of the screen. That is all it does for now. The Unity and web simulations are unchanged.
