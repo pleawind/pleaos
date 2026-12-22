@@ -1,4 +1,4 @@
-CFLAGS = -m32 -ffreestanding -fno-pie -fno-stack-protector -Wall -Wextra
+CFLAGS = -g -m32 -ffreestanding -fno-pie -fno-stack-protector -Wall -Wextra
 
 kernel.elf: entry.o kernel.o linker.ld
 	ld -m elf_i386 -T linker.ld entry.o kernel.o -o kernel.elf
@@ -11,6 +11,9 @@ kernel.o: kernel.c
 
 run: kernel.elf
 	qemu-system-i386 -kernel kernel.elf -serial stdio
+
+debug: kernel.elf
+	qemu-system-i386 -kernel kernel.elf -serial stdio -s -S
 
 clean:
 	rm -f *.o kernel.elf
