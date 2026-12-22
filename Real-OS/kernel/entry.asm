@@ -1,3 +1,7 @@
+; The kernel's entry point. The bootloader finds the kernel by the Multiboot header and jumps to
+; _start in 32-bit mode. It sets up a 16 KiB stack, which C needs, and calls kernel_main. If that
+; ever returns, the CPU is stopped for good.
+
 bits 32
 
 ; multiboot header: lets the bootloader recognize the kernel

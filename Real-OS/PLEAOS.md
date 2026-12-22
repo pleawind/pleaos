@@ -26,6 +26,9 @@ Son güncelleme: 22.12.2026
 
 ## Kernel (`kernel/`)
 
+Her kod dosyasının başında ne yaptığını anlatan bir özet, adından anlaşılmayan fonksiyonların
+üstünde de `/** ... */` var (C#'taki `<summary>` gibi, İngilizce).
+
 **`entry.asm`**: giriş noktası.
 
 - Multiboot imzası (magic, flags, checksum; toplamları 0). Dosyanın ilk 8 KiB'ında olmalı.

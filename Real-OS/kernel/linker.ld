@@ -1,3 +1,8 @@
+/*
+ * Where the kernel's parts go in memory. It starts at 1 MiB, above the area the BIOS and VGA use.
+ * The Multiboot header comes first: the bootloader looks for it only in the file's first 8 KiB.
+ */
+
 ENTRY(_start)
 
 SECTIONS
