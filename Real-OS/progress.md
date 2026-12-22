@@ -8,7 +8,7 @@ What has been built, where we are and what comes next. Updated after every step.
 
 Last updated: 22.12.2026
 
-**Now:** Milestone 2 is done. Our own bootloader comes next.
+**Now:** Milestone 2 is done. We are writing our own bootloader; reading from the disk comes next.
 
 ### Roadmap
 
@@ -41,11 +41,11 @@ Last updated: 22.12.2026
 - [x] **2.8** `outb` and `serial_print`: messages to the Linux terminal
 - [x] **2.9** `make debug`: stops the kernel and looks inside with GDB
 
-### Next: bootloader (`boot/`)
+### In progress: bootloader (`boot/`)
 
 QEMU loads the kernel for now (`-kernel`). We will do this ourselves:
 
-- [ ] A 512-byte boot sector: started by the BIOS, prints one letter
+- [x] A 512-byte boot sector: started by the BIOS, prints a message
 - [ ] Reading from the disk through the BIOS
 - [ ] Switching from 16-bit to 32-bit (protected mode)
 - [ ] Loading the kernel into memory and jumping to it
@@ -74,6 +74,8 @@ QEMU loads the kernel for now (`-kernel`). We will do this ourselves:
 | It compiles, but the text from C is missing | `kernel_main` was never called |
 | `expected ';' before '}'` | A missing `;` at the end of a line |
 | `expected declaration or statement at end of input` | A `}` that was never closed |
+| `Boot failed: not a bootable disk` | The boot signature is missing or not in bytes 511-512 (the `times` line was deleted) |
+| A change has no effect | The file was not compiled again; `make` takes care of this |
 | QEMU opens twice | The old `run` line was still in the `Makefile` |
 | `next` does not answer in GDB | `continue` ran the kernel to its end; press `Ctrl+C` |
 
@@ -95,7 +97,7 @@ Ne yaptık, neredeyiz, sırada ne var. Her adım bitince güncellenir.
 
 Son güncelleme: 22.12.2026
 
-**Şu an:** 2. kilometre taşı bitti. Sırada kendi bootloader'ımız var.
+**Şu an:** 2. kilometre taşı bitti. Kendi bootloader'ımızı yazıyoruz, sırada diskten okuma var.
 
 ### Yol haritası
 
@@ -128,11 +130,11 @@ Son güncelleme: 22.12.2026
 - [x] **2.8** `outb` ve `serial_print`: Linux terminaline mesaj gönderme
 - [x] **2.9** `make debug`: GDB ile kernel'i durdurup içine bakma
 
-### Sıradaki: bootloader (`boot/`)
+### Şu anki iş: bootloader (`boot/`)
 
 Şu an kernel'i QEMU yüklüyor (`-kernel`). Bu işi kendimiz yapacağız:
 
-- [ ] 512 byte'lık boot sector: BIOS açsın, ekrana bir harf bassın
+- [x] 512 byte'lık boot sector: BIOS açıyor, ekrana metin yazıyor
 - [ ] BIOS ile diskten okuma
 - [ ] 16-bit'ten 32-bit'e geçiş (protected mode)
 - [ ] Kernel'i belleğe yükleyip ona atlama
@@ -161,6 +163,8 @@ Son güncelleme: 22.12.2026
 | Derleniyor ama C'nin yazısı çıkmıyor | `kernel_main` hiç çağrılmamış |
 | `expected ';' before '}'` | Satır sonunda `;` eksik |
 | `expected declaration or statement at end of input` | Kapanmamış `}` |
+| `Boot failed: not a bootable disk` | Boot imzası yok ya da 511-512. byte'larda değil (`times` satırı silinmiş) |
+| Değişiklik etki etmiyor | Dosya yeniden derlenmemiş; `make` bunu kendisi takip eder |
 | QEMU iki kez açılıyor | `Makefile`'da eski `run` satırı kalmış |
 | GDB'de `next` cevap vermiyor | `continue` kernel'i sonuna kadar çalıştırmış; `Ctrl+C` |
 

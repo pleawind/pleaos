@@ -22,7 +22,7 @@ Son güncelleme: 22.12.2026
 ## Klasörler
 
 - `kernel/`: kernel.
-- `boot/`: ileride bootloader, şimdilik boş (Git boş klasörü göstermez).
+- `boot/`: bootloader. Henüz kernel'i yüklemiyor, ayrı çalışıyor.
 
 ## Kernel (`kernel/`)
 
@@ -62,6 +62,18 @@ Serial port (COM1, `0x3F8`), QEMU'yu başlatan terminale mesaj.
 - `outb(port, value)`: port'a 1 byte gönderir (inline assembly).
 - `serial_print(text)`: metni harf harf gönderir. Hız ayarı ve hazır olmasını bekleme yok;
   gerçek bilgisayarda gerekecek.
+
+## Bootloader (`boot/`)
+
+**`boot.asm`**: boot sector, diskin ilk 512 byte'ı. BIOS onu `0x7C00`'e yükleyip 16-bit modda
+(real mode) başlatır.
+
+- `org 0x7C00` ve `ds = 0`: adresler doğru hesaplansın diye.
+- Metni BIOS'un `int 0x10` (`ah = 0x0E`) fonksiyonuyla harf harf yazar.
+- `times` 510. byte'a kadar sıfırla doldurur, sonuna `0xAA55` imzası gelir. İmza yerinde değilse
+  BIOS diski açmaz.
+
+`boot/` içinde `make run`, `boot.bin`'i QEMU'da disk olarak açar (`-kernel` yok).
 
 ## Çalıştırma
 
