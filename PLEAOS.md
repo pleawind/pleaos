@@ -11,6 +11,7 @@ Son güncelleme: 25.12.2026
 | --- | --- | --- |
 | `Unity-Simulation/` | Asıl PleaOS: Unity 6000.5.3f1 projesi | Geliştiriliyor |
 | `Web-Simulation/frontend/` | Tarayıcıdaki PleaOS: Angular 22 | Geçici olarak askıda, ama vitrin olarak yayında (Vercel) |
+| `Real-OS/` | Gerçek PleaOS: Linux çekirdeği + kendi programlarımız (C) | Yeni başladı |
 
 Kökteki dosyalar:
 

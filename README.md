@@ -1,6 +1,8 @@
 # PleaOS (formerly FireballOS)
 
-PleaOS is a desktop operating system made to run inside games: the player sits at an in-game computer, and PleaOS is what's on its screen. The look is inspired by Windows XP: a login screen, desktop icons, draggable windows, a taskbar, a start menu, and a system tray with balloon notifications.
+PleaOS began as a desktop operating system made to run inside games: the player sits at an in-game computer, and PleaOS is what's on its screen. It also runs in the browser, and a real operating system of the same name is now being built on the Linux kernel.
+
+The look of the simulations is inspired by Windows XP: a login screen, desktop icons, draggable windows, a taskbar, a start menu, and a system tray with balloon notifications.
 
 The project was called **FireballOS** until November 2026.
 
@@ -10,16 +12,33 @@ The project was called **FireballOS** until November 2026.
 
 Each folder in this repository is a separate implementation of PleaOS.
 
-| Folder | Engine | Status |
+| Folder | Built with | Status |
 | --- | --- | --- |
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
-| [`Web-Simulation/`](Web-Simulation/README.md) | Angular | Suspended Temporarily |
+| [`Web-Simulation/`](Web-Simulation/README.md) | Angular 22 | Temporarily suspended, [online](https://pleaos.vercel.app) |
+| [`Real-OS/`](Real-OS/) | C, on the Linux kernel | Just started |
 
 ## Real OS
 
-PleaOS is also planned as a real operating system that starts on a computer, built on the Linux kernel so that it can run on real hardware. It has just begun: for now the Linux kernel starts in QEMU and runs PleaOS's own first program, which prints a greeting. The code is in `Real-OS/`, and the steps ahead are in [`Real-OS/roadmap.md`](Real-OS/roadmap.md) (in Turkish).
+[`Real-OS/`](Real-OS/) is PleaOS as a real operating system, built on the Linux kernel so that it can run on real hardware. It is also a learning project, built in small steps.
 
-Before that came a small kernel written from scratch in C and Assembly (32-bit x86), to learn how an operating system starts: its own bootloader, the switch to 32-bit mode, text output with scrolling, serial messages and debugging with GDB. It runs in QEMU and is kept under the Git tag `real-os-from-scratch`:
+It is at the very beginning: the Linux kernel starts in QEMU and runs PleaOS's own first program (`init`, written in C), which prints a greeting. A shell comes next, then a kernel built with our own settings, starting from a USB stick on a real computer, and in the end a desktop. The full list is in [`Real-OS/roadmap.md`](Real-OS/roadmap.md) (in Turkish).
+
+To try it on Ubuntu or Linux Mint, with `gcc`, `cpio` and `qemu-system-x86` installed:
+
+```bash
+cd Real-OS
+sudo install -m 644 /boot/vmlinuz-$(uname -r) vmlinuz    # copy of the system's own kernel
+gcc -static -Wall init.c -o init
+echo init | cpio -o -H newc | gzip > initramfs.gz
+qemu-system-x86_64 -m 512 -kernel vmlinuz -initrd initramfs.gz -append "console=ttyS0 quiet" -nographic
+```
+
+To leave QEMU, press `Ctrl+A`, then `X`.
+
+### The earlier kernel
+
+Before moving to Linux, Real OS was a small kernel written from scratch in C and Assembly (32-bit x86), to learn how an operating system starts: its own bootloader, the switch to 32-bit mode, text output with scrolling, serial messages and debugging with GDB. It runs in QEMU and is kept under the Git tag `real-os-from-scratch`:
 
 ```bash
 git switch --detach real-os-from-scratch
@@ -29,7 +48,7 @@ make run
 
 ## Web Simulation
 
-[`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:
+[`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, online at [pleaos.vercel.app](https://pleaos.vercel.app). It is built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:
 
 - **Desktop** with the PleaOS wallpaper and the This PC, Browser and Images icons
 - **A browser window** showing [ataernn.com](https://ataernn.com), which can be browsed inside it (Back, Forward and Home work). Type a web address or a search in the address bar to go elsewhere; sites that refuse to be shown in a frame, such as YouTube and GitHub, can be opened in a new tab with the button beside Go. Drag it by the title bar; maximize it with the button or a double click. It cannot be minimized or closed
