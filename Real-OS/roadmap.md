@@ -5,8 +5,8 @@ Gerçek PleaOS'ta neredeyiz, sırada ne var. Biten adım burada işaretlenir.
 Son güncelleme: 25.12.2026
 
 **Şu an:** PleaOS QEMU'da açılıyor, yazdığına cevap veriyor, `shutdown` ve `restart` ile
-kapanıyor. Shell ayrı bir program oldu. **1. ana adım ve 2.1 bitti**, sırada
-**2.2** var.
+kapanıyor. Shell ayrı bir program oldu. Yazılan satır komut ve
+parametrelere ayrılıyor. **1. ana adım, 2.1 ve 2.2 bitti**, sırada **2.3** var.
 
 Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
@@ -29,7 +29,7 @@ Hedef: PleaOS açılıyor, yazılana cevap veriyor, düzgün kapanıyor.
 Hedef: komut yazınca program çalışıyor, bitince yeni komut bekleniyor.
 
 - [x] **2.1** Shell ayrı bir program; `init` onu başlatıyor, kapanırsa yeniden açıyor
-- [ ] **2.2** Yazılan satırı komut ve parametrelere ayırma
+- [x] **2.2** Yazılan satırı komut ve parametrelere ayırma
 - [ ] **2.3** Shell'in kendi komutları: `help`, `cd`, `exit`
 - [ ] **2.4** Program çalıştırma: `fork`, `exec`, `wait`
 - [ ] **2.5** Kendi küçük programlarımız: `ls`, `cat`, `echo`

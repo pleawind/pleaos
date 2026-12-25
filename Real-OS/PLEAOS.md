@@ -6,7 +6,7 @@ genel kurallar kökteki `PLEAOS.md`'de.
 
 Son güncelleme: 25.12.2026
 
-**Durum:** 2.1 bitti. Sıradaki: 2.2 (satırı komut ve parametrelere ayırma).
+**Durum:** 2.2 bitti. Sıradaki: 2.3 (`help`, `cd`, `exit`).
 
 ## Kararlar
 
@@ -38,6 +38,8 @@ Her dosyanın başında ne yaptığını anlatan bir özet, adından anlaşılma
 **`init.c`**: çekirdeğin başlattığı ilk program, PID 1. Biterse çekirdek durur (kernel panic).
 
 - `mount_fs(type, path)`: klasörü açar, çekirdeğin dosya sistemini bağlar. `/proc`, `/sys`, `/dev`.
+- `enable_utf8()`: terminalde `IUTF8` ayarını açar, Backspace çok byte'lı harfin (`ı`, `ş`) tamamını
+  siler. Ayar terminale ait, sonraki her shell'de geçerli.
 - `print_first_line(path)`: dosyanın ilk satırını yazar. Açılışta çekirdek sürümü ve bellek.
 - Döngü: `fork` + `execl` ile `/bin/shell`'i başlatır, `waitpid` ile bekler, kapanınca 1 saniye sonra
   yeniden açar. Shell hiç açılamazsa kopya `_exit(1)` ile biter, yoksa ikinci bir `init` olurdu.
@@ -45,7 +47,10 @@ Her dosyanın başında ne yaptığını anlatan bir özet, adından anlaşılma
 **`shell.c`**: komut satırı. `PleaOS> ` sorar, `fgets` ile satır okur (en fazla 127 byte).
 
 - `exit` shell'i bitirir (`init` yenisini açar), `shutdown` kapatır, `restart` yeniden başlatır.
-  Bilinmeyen satır geri yazılır.
+  Başka komutun parçaları yazılır (`Command:`, `Parameter 1:`), 2.4'te program çalıştırmaya dönecek.
+- Satır `strtok` ile boşluklardan `args`'a bölünür: `args[0]` komut, sonu `NULL` (`exec`'in istediği
+  biçim). En fazla 15 kelime, fazlası sessizce atılır. Tırnak desteklenmiyor. 127 byte'tan uzun
+  satırın kalanı ayrı komut gibi okunur.
 - `shut_down(action, message)`: mesajı yazar, `sync`, 1 saniye bekler, `reboot` system call'u.
 - `Ctrl+D` shell'i kapatmaz, yeniden sorar. `Ctrl+C` şimdilik yalnızca `^C` yazar (2.6).
 - Backspace ve yazılanın görünmesi çekirdeğin terminal katmanında (tty), bizim kodumuzda değil.
@@ -63,4 +68,6 @@ cevap vermezse `Ctrl+A`, sonra `X`. `Makefile` girintileri Tab olmalı.
 | Belirti | Sebep |
 | --- | --- |
 | Yazılana cevap gelmiyor | `if`'in `{ }`'i eksik, `continue` her seferinde çalışıyor |
+| Ekranda `shutdown`, shell'e giden `shutd�own` ya da `sjhutdown` | Türkçe harf + Backspace, `IUTF8` kapalıydı |
+| Baştaki boşlukla `  shutdown` çalışmıyor | `args[0]` yerine `line` karşılaştırılmış |
 | `implicit declaration of function` | Fonksiyon kullanıldığı yerin altında yazılmış |

@@ -1,3 +1,5 @@
-Last updated: 25.12.2026 17:00
+Last updated: 25.12.2026 17:25
 
-Real-OS: The command line of PleaOS is now a program of its own, the shell. The new exit command closes it, and PleaOS opens a new one right away, without restarting the computer. shutdown and restart work as before.
+Real-OS: The shell now understands a line as a command and its parameters, so extra spaces no longer matter. For now it only shows the parts of a command it does not know.
+
+Real-OS: Backspace now deletes Turkish letters such as ı and ş completely. Before, a part of the letter stayed behind and the command was not recognised.
