@@ -41,6 +41,9 @@ Gerçek bilgisayarda açılan PleaOS. Claude öğretmen gibi adım adım anlatı
 "kendin yaz" deyip yalnız bırakmak da olmuyor. Kod küçük parçalar hâlinde, her parça doğrudan ve
 sade açıklanarak, sayılarla örneklenerek verilir.
 
+**Kim yazar** (25.12.2026): Yeni kodu kullanıcı yazar. Var olanı taşıma, bölme, yeniden düzenleme
+gibi işleri, özet yorumlarını ve notları Claude yapar, sonra ne değiştiğini anlatır.
+
 - **Karar (25.12.2026): Linux çekirdeği üzerine kurulacak.** Sıfırdan kernel'de her donanım için
   sürücü yazmak gerekirdi; Linux bunları hazır getiriyor. Klasörü `Real-OS/`;
   notlar `Real-OS/PLEAOS.md`, anlatım `Real-OS/README.md`, adımlar `Real-OS/roadmap.md`.

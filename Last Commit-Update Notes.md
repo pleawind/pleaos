@@ -1,3 +1,3 @@
-Last updated: 25.12.2026 16:39
+Last updated: 25.12.2026 17:00
 
-Real-OS: PleaOS now has its first two commands: shutdown turns it off and restart starts it again. When it starts it also shows the version of the Linux kernel and how much memory there is.
+Real-OS: The command line of PleaOS is now a program of its own, the shell. The new exit command closes it, and PleaOS opens a new one right away, without restarting the computer. shutdown and restart work as before.

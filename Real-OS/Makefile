@@ -2,7 +2,11 @@ build/rootfs/init: src/init.c
 	mkdir -p build/rootfs
 	gcc -static -Wall src/init.c -o build/rootfs/init
 
-build/initramfs.gz: build/rootfs/init
+build/rootfs/bin/shell: src/shell.c
+	mkdir -p build/rootfs/bin
+	gcc -static -Wall src/shell.c -o build/rootfs/bin/shell
+
+build/initramfs.gz: build/rootfs/init build/rootfs/bin/shell
 	cd build/rootfs && find . | cpio -o -H newc | gzip > ../initramfs.gz
 
 run: build/initramfs.gz

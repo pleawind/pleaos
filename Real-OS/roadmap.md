@@ -5,7 +5,8 @@ Gerçek PleaOS'ta neredeyiz, sırada ne var. Biten adım burada işaretlenir.
 Son güncelleme: 25.12.2026
 
 **Şu an:** PleaOS QEMU'da açılıyor, yazdığına cevap veriyor, `shutdown` ve `restart` ile
-kapanıyor. **1. ana adım bitti**, sırada **2.1** var.
+kapanıyor. Shell ayrı bir program oldu. **1. ana adım ve 2.1 bitti**, sırada
+**2.2** var.
 
 Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
@@ -27,7 +28,7 @@ Hedef: PleaOS açılıyor, yazılana cevap veriyor, düzgün kapanıyor.
 
 Hedef: komut yazınca program çalışıyor, bitince yeni komut bekleniyor.
 
-- [ ] **2.1** Shell ayrı bir program; `init` onu başlatıyor, kapanırsa yeniden açıyor
+- [x] **2.1** Shell ayrı bir program; `init` onu başlatıyor, kapanırsa yeniden açıyor
 - [ ] **2.2** Yazılan satırı komut ve parametrelere ayırma
 - [ ] **2.3** Shell'in kendi komutları: `help`, `cd`, `exit`
 - [ ] **2.4** Program çalıştırma: `fork`, `exec`, `wait`
@@ -63,6 +64,8 @@ Hedef: PleaOS USB'den gerçek bir bilgisayarda açılıyor.
 ## 5. Masaüstü
 
 Hedef: gerçek PleaOS'ta fareyle kullanılan, simülasyonlara benzeyen bir masaüstü.
+
+Dil: Rust (karar 25.12.2026). init, shell ve küçük programlar C olarak kalır.
 
 - [ ] **5.1** Ekrana piksel çizme (DRM/KMS), Unity sürümünün duvar kâğıdını gösterme
 - [ ] **5.2** Klavye ve fare olayları (evdev), imleç

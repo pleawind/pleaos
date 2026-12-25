@@ -1,17 +1,17 @@
 /*
- * The first program of PleaOS. The Linux kernel starts it as process 1 when it has finished
- * booting; every other program will be started from here. It must never end: if process 1 ends,
- * the kernel stops with a panic.
+ * The first program of PleaOS, started by the Linux kernel as process 1. It connects the kernel's
+ * own folders (/proc, /sys, /dev), shows the kernel version and the memory, then starts the shell
+ * and stays behind it: when the shell ends, it is started again. It must never end itself; if
+ * process 1 ends, the kernel stops with a panic.
  */
 
-#include <string.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/mount.h>
-#include <sys/reboot.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 
-/** Creates the folder and attaches one of the kernel's file systems to it. */
+/** Creates the folder and mounts one of the kernel's file systems on it. An error is only printed. */
 static void mount_fs(const char *type, const char *path)
 {
     mkdir(path, 0755);
@@ -20,8 +20,7 @@ static void mount_fs(const char *type, const char *path)
         perror(path);
 }
 
-
-/** Prints the first line of a file. */
+/** Prints the first line of a file, at most 255 characters of it. */
 static void print_first_line(const char *path)
 {
     char text[256];
@@ -38,21 +37,8 @@ static void print_first_line(const char *path)
     fclose(file);
 }
 
-/** Tells the user, saves what is waiting to be written, then turns off or restarts. */
-static void shut_down(int action, const char *message)
-{
-    printf("%s\n", message);
-    sync();
-    sleep(1);
-
-    if (reboot(action) != 0)
-        perror("reboot");
-}
-
 int main(void)
 {
-    char line[128];
-
     printf("Hello from PleaOS! My PID is %d\n", getpid());
 
     mount_fs("proc", "/proc");
@@ -62,24 +48,20 @@ int main(void)
     print_first_line("/proc/version");
     print_first_line("/proc/meminfo");
 
-    /* Ask, read a line, answer. Never ends. */
+    /* fork makes a copy of init (pid is 0 in the copy), execl turns the copy into the shell. */
     while (1) {
-        printf("PleaOS> ");
-        fflush(stdout);
+        pid_t pid = fork();
 
-        /* Ctrl+D ends the input; clear that and ask again. */
-        if (fgets(line, sizeof(line), stdin) == NULL) {
-        clearerr(stdin);
-        continue;
+        if (pid == 0) {
+            execl("/bin/shell", "shell", NULL);
+
+            /* Only reached when the shell could not be started. */
+            perror("/bin/shell");
+            _exit(1);
         }
 
-        line[strcspn(line, "\n")] = '\0';
-
-        if (strcmp(line, "shutdown") == 0)
-            shut_down(RB_POWER_OFF, "The system is shutting down...");
-        else if (strcmp(line, "restart") == 0)
-            shut_down(RB_AUTOBOOT, "The system is restarting...");
-        else
-            printf("You wrote %s\n", line);
+        waitpid(pid, NULL, 0);
+        printf("The shell ended, starting it again.\n");
+        sleep(1);
     }
 }
