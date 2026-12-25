@@ -36,16 +36,6 @@ qemu-system-x86_64 -m 512 -kernel vmlinuz -initrd initramfs.gz -append "console=
 
 To leave QEMU, press `Ctrl+A`, then `X`.
 
-### The earlier kernel
-
-Before moving to Linux, Real OS was a small kernel written from scratch in C and Assembly (32-bit x86), to learn how an operating system starts: its own bootloader, the switch to 32-bit mode, text output with scrolling, serial messages and debugging with GDB. It runs in QEMU and is kept under the Git tag `real-os-from-scratch`:
-
-```bash
-git switch --detach real-os-from-scratch
-cd Real-OS/boot
-make run
-```
-
 ## Web Simulation
 
 [`Web-Simulation/`](Web-Simulation/README.md) is PleaOS in the browser, online at [pleaos.vercel.app](https://pleaos.vercel.app). It is built with Angular 22 (standalone components and signals). It is a single page that shows the PleaOS desktop:
