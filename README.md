@@ -17,7 +17,7 @@ Each folder in this repository is a separate implementation of PleaOS.
 
 ## Real OS
 
-PleaOS is also planned as a real operating system that starts on a computer, built on the Linux kernel so that it can run on real hardware. Work on it is about to begin.
+PleaOS is also planned as a real operating system that starts on a computer, built on the Linux kernel so that it can run on real hardware. It has just begun: for now the Linux kernel starts in QEMU and runs PleaOS's own first program, which prints a greeting. The code is in `Real-OS/`, and the steps ahead are in [`Real-OS/roadmap.md`](Real-OS/roadmap.md) (in Turkish).
 
 Before that came a small kernel written from scratch in C and Assembly (32-bit x86), to learn how an operating system starts: its own bootloader, the switch to 32-bit mode, text output with scrolling, serial messages and debugging with GDB. It runs in QEMU and is kept under the Git tag `real-os-from-scratch`:
 

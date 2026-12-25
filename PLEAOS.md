@@ -3,7 +3,7 @@
 Bu dosya projenin özeti: bir şeyi değiştirmeden önce burası okunur, kodu baştan okumak
 gerekmesin diye. Bir özellik eklenince ya da bir karar değişince burası da güncellenir.
 
-Son güncelleme: 22.12.2026
+Son güncelleme: 25.12.2026
 
 ## Depo
 
@@ -41,7 +41,8 @@ Gerçek bilgisayarda açılan PleaOS. Claude öğretmen gibi adım adım anlatı
 sade açıklanarak, sayılarla örneklenerek verilir.
 
 - **Karar (25.12.2026): Linux çekirdeği üzerine kurulacak.** Sıfırdan kernel'de her donanım için
-  sürücü yazmak gerekirdi; Linux bunları hazır getiriyor. Henüz klasörü ve kodu yok.
+  sürücü yazmak gerekirdi; Linux bunları hazır getiriyor. Kodu ve notları `Real-OS/` içinde
+  (`Real-OS/PLEAOS.md`).
 - **Çekirdeğin kaynağı repoya konmaz** (on binlerce dosya); nereden indirileceği yazılır.
 - **Yol haritası:** 1) QEMU'da Linux çekirdeği + kendi `init`'imiz 2) basit shell 3) kendi
   ayarlarımızla derlenen çekirdek 4) açılabilir imaj, USB'den gerçek bilgisayar 5) masaüstü.
