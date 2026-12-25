@@ -16,25 +16,11 @@ Each folder in this repository is a separate implementation of PleaOS.
 | --- | --- | --- |
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
 | [`Web-Simulation/`](Web-Simulation/README.md) | Angular 22 | Temporarily suspended, [online](https://pleaos.vercel.app) |
-| [`Real-OS/`](Real-OS/) | C, on the Linux kernel | Just started |
+| [`Real-OS/`](Real-OS/README.md) | C, on the Linux kernel | Just started |
 
 ## Real OS
 
-[`Real-OS/`](Real-OS/) is PleaOS as a real operating system, built on the Linux kernel so that it can run on real hardware. It is also a learning project, built in small steps.
-
-It is at the very beginning: the Linux kernel starts in QEMU and runs PleaOS's own first program (`init`, written in C), which prints a greeting. A shell comes next, then a kernel built with our own settings, starting from a USB stick on a real computer, and in the end a desktop. The full list is in [`Real-OS/roadmap.md`](Real-OS/roadmap.md) (in Turkish).
-
-To try it on Ubuntu or Linux Mint, with `gcc`, `cpio` and `qemu-system-x86` installed:
-
-```bash
-cd Real-OS
-sudo install -m 644 /boot/vmlinuz-$(uname -r) vmlinuz    # copy of the system's own kernel
-gcc -static -Wall init.c -o init
-echo init | cpio -o -H newc | gzip > initramfs.gz
-qemu-system-x86_64 -m 512 -kernel vmlinuz -initrd initramfs.gz -append "console=ttyS0 quiet" -nographic
-```
-
-To leave QEMU, press `Ctrl+A`, then `X`.
+[`Real-OS/`](Real-OS/README.md) is PleaOS as a real operating system, built on the Linux kernel so that it can run on real hardware. It has just started: it runs in QEMU, where PleaOS's own first program (`init`, written in C) reads what is typed and answers. A shell comes next, and in the end a desktop on a real computer. How to run it and the steps ahead are in its README.
 
 ## Web Simulation
 

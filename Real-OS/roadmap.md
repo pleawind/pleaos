@@ -4,7 +4,10 @@ Gerçek PleaOS'ta neredeyiz, sırada ne var. Biten adım burada işaretlenir.
 
 Son güncelleme: 25.12.2026
 
-**Şu an:** 1.2 bitti, sırada 1.3. Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
+**Şu an:** PleaOS QEMU'da açılıyor, yazdığını okuyup cevap veriyor. 1. adımın 6 parçasından 4'ü
+bitti, sırada **1.5** var.
+
+Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
 
 ## 1. Linux çekirdeği + kendi `init`'imiz
@@ -13,8 +16,8 @@ Hedef: PleaOS açılıyor, yazılana cevap veriyor, düzgün kapanıyor.
 
 - [x] **1.1** `init.c`: Mint'te sıradan bir program olarak çalıştı
 - [x] **1.2** `initramfs.gz`: aynı program QEMU'da PID 1 olarak çalıştı
-- [ ] **1.3** Klavyeden satır okuma ve cevap verme
-- [ ] **1.4** `Makefile`: `make`, `make run`, `make clean`
+- [x] **1.3** Klavyeden satır okuma ve cevap verme
+- [x] **1.4** `Makefile`: `make run`, `make clean`; dosyalar `src/`, `build/`, `kernel/` olarak ayrıldı
 - [ ] **1.5** `/proc`, `/sys` ve `/dev`'i bağlama (`mount`)
 - [ ] **1.6** Bilgisayarı kapatma ve yeniden başlatma (`reboot` system call'u)
 

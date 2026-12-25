@@ -1,3 +1,5 @@
-Last updated: 25.12.2026 15:05
+Last updated: 25.12.2026 15:47
 
-Real-OS: The real PleaOS now starts on the Linux kernel. In QEMU the kernel boots and runs PleaOS's own first program, which prints a greeting; it does not answer to the keyboard yet. The steps ahead, up to a desktop on a real computer, are in Real-OS/roadmap.md.
+Real-OS: PleaOS now reads what is typed and answers by writing it back. It is built and started with a single command, make run.
+
+Real-OS folders: The code, the build output and the Linux kernel are now in separate folders, and Real-OS has its own README that explains how to run it.

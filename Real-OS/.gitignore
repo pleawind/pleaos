@@ -1,3 +1,2 @@
-init
-initramfs.gz
-vmlinuz
+build/
+kernel/vmlinuz

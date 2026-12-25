@@ -1,63 +1,39 @@
-# Real-OS: çalışma notları
+# Real-OS: Claude'un notları
 
-Claude için: ne yaptık, ne nerede, neden öyle. Bir şeyi değiştirmeden önce burası okunur; bir adım
-bitince ya da bir karar değişince burası da güncellenir. Sıradaki adımlar `roadmap.md`'de.
+Yalnızca Claude için kısa notlar; kullanıcıya anlatım `README.md` ve `roadmap.md`'de. Adım bitince
+ya da karar değişince güncellenir. Çalışma biçimi ve genel kurallar kökteki `PLEAOS.md`'de.
 
 Son güncelleme: 25.12.2026
 
-## Yaptıklarımız
+## Durum
 
-- **1.1** (25.12.2026) `init.c` yazıldı; selam yazısını ve süreç numarasını basıyor. Mint'te
-  sıradan bir program olarak çalıştı (PID 3243).
-- **1.2** (25.12.2026) `init`, `initramfs.gz` olarak paketlendi ve Mint'in çekirdeğiyle QEMU'da
-  açıldı: `Hello from PleaOS! My PID is 1`.
+- Son biten: 1.4 + klasör düzeni. Sıradaki: 1.5 (`/proc`, `/sys`, `/dev` bağlama).
+- Kod: `src/init.c`, PID 1. `PleaOS> ` sorar, `fgets` ile satır okur, geri yazar. Komut yok.
+
+## Yapılanlar
+
+- **1.1** `init.c`, Mint'te sıradan program olarak çalıştı.
+- **1.2** initramfs + Mint çekirdeği, QEMU'da PID 1.
+- **1.3** Klavyeden okuma ve cevap. Takılınan yer: `if`'in `{ }`'i ve `== NULL` eksikti, `continue`
+  hep çalışıyordu.
+- **1.4** `Makefile` (`make run`, `make clean`).
+- Klasör düzeni: `src/`, `build/`, `kernel/`.
 
 ## Kararlar
 
-- **Linux çekirdeği üzerine kuruluyor**, 64-bit. Donanım sürücüleri Linux'tan geliyor; çekirdeğin
-  başlattığı programlar bizim.
-- **Şimdilik Mint'in kendi çekirdeği** kullanılıyor. Kendi ayarlarımızla derlemek 3. adımda.
-- **Çekirdek repoya konmaz**, derleme çıktıları da (`.gitignore`).
-- Önceki kernel (C + Assembly, sıfırdan) `real-os-from-scratch` etiketinde.
+- Linux çekirdeği üzerine, 64-bit. Sıfırdan kernel'e dönülmeyecek (25.12.2026'da tekrar soruldu);
+  eskisi `real-os-from-scratch` etiketinde.
+- Çekirdek şimdilik Mint'ten kopya; kendi derlememiz 3. adımda.
+- `kernel/vmlinuz` `build/` dışında: `make clean` silmesin, kopyalamak `sudo` istiyor.
+- Bölümleme tablosu GPT (4. adım).
 
-## Açılış sırası
+## Teknik
 
-`QEMU → vmlinuz (Linux çekirdeği) → initramfs.gz belleğe açılır → init (PID 1)`
-
-Bootloader'ın işini şimdilik QEMU'nun `-kernel` ve `-initrd` seçenekleri yapıyor.
-
-## Dosyalar
-
-Her kod dosyasının başında ne yaptığını anlatan İngilizce bir özet yorumu var; adından
-anlaşılmayan fonksiyonların üstüne de `/** ... */` yazılır (C#'taki `<summary>` gibi).
-
-| Dosya | Ne | Repoda |
-| --- | --- | --- |
-| `init.c` | Çekirdeğin başlattığı ilk program | Evet |
-| `init` | `init.c`'nin derlenmiş hâli | Hayır |
-| `initramfs.gz` | Çekirdeğin belleğe açtığı küçük dosya sistemi; içinde yalnızca `init` var | Hayır |
-| `vmlinuz` | Sıkıştırılmış Linux çekirdeği, Mint'ten kopya | Hayır |
-
-**`init.c`**
-
-- Selam yazısını ve süreç numarasını (`getpid`) yazar. Çekirdek başlattıysa numara 1'dir.
-- `pause()` döngüsüyle uyur. PID 1 biterse çekirdek durur (kernel panic).
-- `-static` ile derlenir: sistemde kütüphane dosyası yok, `printf` programın içine gömülür.
-
-## Çalıştırma
-
-`Real-OS/` içinde. Çekirdeği bir kez kopyalamak yeterli:
-
-```bash
-sudo install -m 644 /boot/vmlinuz-$(uname -r) vmlinuz
-```
-
-`init.c` her değiştiğinde:
-
-```bash
-gcc -static -Wall init.c -o init
-echo init | cpio -o -H newc | gzip > initramfs.gz
-qemu-system-x86_64 -m 512 -kernel vmlinuz -initrd initramfs.gz -append "console=ttyS0 quiet" -nographic
-```
-
-QEMU'dan çıkış: `Ctrl+A`, bırak, sonra `X`.
+- Açılış: QEMU `-kernel` / `-initrd` → vmlinuz → `build/initramfs.gz` belleğe açılır → `/init`.
+- `build/rootfs/` PleaOS'un `/` dizini; yeni programlar `build/rootfs/bin/` altına gidecek.
+- Her program `-static`: rootfs'ta kütüphane yok.
+- PID 1 bitmemeli (kernel panic).
+- Satır düzenleme (Backspace, echo) çekirdeğin tty katmanında, bizim kodumuzda değil.
+- `Ctrl+C` şimdilik yalnızca `^C` yazıyor; 2.6'da ele alınacak.
+- Kod dosyasının başında İngilizce özet yorumu; adından anlaşılmayan fonksiyonun üstünde `/** ... */`.
+- QEMU'da KVM yok (geliştirme makinesi de sanal), açılış yaklaşık 7 saniye.
