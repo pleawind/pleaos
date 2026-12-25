@@ -6,7 +6,9 @@ Son güncelleme: 25.12.2026
 
 **Şu an:** PleaOS QEMU'da açılıyor, yazdığına cevap veriyor, `shutdown` ve `restart` ile
 kapanıyor. Shell ayrı bir program oldu. Yazılan satır komut ve
-parametrelere ayrılıyor. **1. ana adım, 2.1 ve 2.2 bitti**, sırada **2.3** var.
+parametrelere ayrılıyor. `help` ve `cd`
+çalışıyor, `/bin`'deki programlar adıyla başlıyor. **1. ana adım ve 2.1-2.4 bitti**, sırada
+**2.5** var.
 
 Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
@@ -30,8 +32,8 @@ Hedef: komut yazınca program çalışıyor, bitince yeni komut bekleniyor.
 
 - [x] **2.1** Shell ayrı bir program; `init` onu başlatıyor, kapanırsa yeniden açıyor
 - [x] **2.2** Yazılan satırı komut ve parametrelere ayırma
-- [ ] **2.3** Shell'in kendi komutları: `help`, `cd`, `exit`
-- [ ] **2.4** Program çalıştırma: `fork`, `exec`, `wait`
+- [x] **2.3** Shell'in kendi komutları: `help`, `cd`, `exit`
+- [x] **2.4** Program çalıştırma: `fork`, `exec`, `wait`
 - [ ] **2.5** Kendi küçük programlarımız: `ls`, `cat`, `echo`
 - [ ] **2.6** `Ctrl+C` yalnızca çalışan programı durdursun (signal)
 - [ ] **2.7** Çıktıyı dosyaya ve başka programa verme: `>` ve `|`

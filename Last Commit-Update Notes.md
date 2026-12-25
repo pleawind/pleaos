@@ -1,5 +1,5 @@
-Last updated: 25.12.2026 17:25
+Last updated: 25.12.2026 19:32
 
-Real-OS: The shell now understands a line as a command and its parameters, so extra spaces no longer matter. For now it only shows the parts of a command it does not know.
+Real-OS: The shell can now start programs. Typing the name of a program in /bin runs it, and the shell asks again when it ends. If there is no such program, it says so.
 
-Real-OS: Backspace now deletes Turkish letters such as ı and ş completely. Before, a part of the letter stayed behind and the command was not recognised.
+Real-OS: Two new commands: help lists the commands, and cd goes to a folder. The folder you are in is shown before every command.

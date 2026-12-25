@@ -2,7 +2,7 @@
 
 PleaOS as a real operating system: the Linux kernel at the bottom, PleaOS's own programs on top. The goal is a system that starts on a real computer and has its own desktop.
 
-> **Just started.** For now it runs in QEMU, reads a line and splits it into a command and its parameters. The only commands are `exit`, `shutdown` and `restart`.
+> **Just started.** For now it runs in QEMU, runs the programs in `/bin` by name; the shell itself is the only one so far. The shell's own commands are `help`, `cd`, `exit`, `shutdown` and `restart`.
 
 It is also a learning project, built in small steps. The kernel is not ours: Linux takes care of the memory, the processes and the hardware. What runs on it is written here, starting with the very first program.
 
@@ -38,9 +38,8 @@ Hello from PleaOS! My PID is 1
 Linux version 7.0.0-56-generic ...
 MemTotal:         464724 kB
 Shell started. My PID is 74
-PleaOS> hello world
-Command: hello
-Parameter 1: world
+PleaOS /> cd /proc
+PleaOS /proc>
 ```
 
 `shutdown` turns PleaOS off and closes QEMU. If it does not answer, press `Ctrl+A`, then `X`.

@@ -1,13 +1,14 @@
 /*
  * The PleaOS shell, started by init. It asks for a command, reads one line and splits it at the
- * spaces into a command and its parameters. It knows exit (init starts a new shell), shutdown and
- * restart; of anything else it prints the parts.
+ * spaces into a command and its parameters. The commands it knows are listed by help; anything else
+ * is started as a program, and the shell waits until it ends.
  */
 
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/reboot.h>
+#include <sys/wait.h>
 
 /**
  * Shows the message, writes unsaved data to the disk, then turns the computer off (RB_POWER_OFF)
@@ -31,7 +32,13 @@ int main(void)
 
     /* Ask, read a line, answer. */
     while (1) {
-        printf("PleaOS> ");
+        char folder[256];
+
+        if (getcwd(folder, sizeof(folder)) == NULL)
+            strcpy(folder, "?");
+
+        printf("PleaOS %s> ", folder);
+
         fflush(stdout);
 
         /* Ctrl+D ends the input; clear that and ask again. */
@@ -65,11 +72,33 @@ int main(void)
             shut_down(RB_POWER_OFF, "The system is shutting down...");
         else if (strcmp(args[0], "restart") == 0)
             shut_down(RB_AUTOBOOT, "The system is restarting...");
+        else if (strcmp(args[0], "cd") == 0) {
+            if (count < 2)
+                printf("Write a folder after cd, for example: cd /proc\n");
+            else if (chdir(args[1]) != 0)
+                perror(args[1]);
+        }
+        else if (strcmp(args[0], "help") == 0) {
+            printf( "cd <folder>   goes to a folder\n"
+                    "exit          closes the shell, a new one starts\n"
+                    "help          shows this list\n"
+                    "restart       restarts the computer\n"
+                    "shutdown      turns the computer off\n"
+                );
+        }
         else {
-            printf("Command: %s\n", args[0]);
+            /* The copy becomes the program; a name without / is looked up in /bin. */
+            pid_t pid = fork();
 
-            for (int i = 1; i < count; i++)
-                printf("Parameter %d: %s\n", i, args[i]);
+            if (pid == 0) {
+                execvp(args[0], args);
+
+                /* Only reached when the program could not be started. */
+                perror(args[0]);
+                _exit(1);
+            }
+
+            waitpid(pid, NULL, 0);
         }
     }
 }

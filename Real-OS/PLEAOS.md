@@ -6,7 +6,7 @@ genel kurallar kökteki `PLEAOS.md`'de.
 
 Son güncelleme: 25.12.2026
 
-**Durum:** 2.2 bitti. Sıradaki: 2.3 (`help`, `cd`, `exit`).
+**Durum:** 2.4 bitti. Sıradaki: 2.5 (`ls`, `cat`, `echo`).
 
 ## Kararlar
 
@@ -44,10 +44,15 @@ Her dosyanın başında ne yaptığını anlatan bir özet, adından anlaşılma
 - Döngü: `fork` + `execl` ile `/bin/shell`'i başlatır, `waitpid` ile bekler, kapanınca 1 saniye sonra
   yeniden açar. Shell hiç açılamazsa kopya `_exit(1)` ile biter, yoksa ikinci bir `init` olurdu.
 
-**`shell.c`**: komut satırı. `PleaOS> ` sorar, `fgets` ile satır okur (en fazla 127 byte).
+**`shell.c`**: komut satırı. `PleaOS <klasör>> ` sorar (`getcwd`), `fgets` ile satır okur (en fazla 127 byte).
 
+- `help` komutları listeler; yeni komut eklenince listeye de yazılır.
+- `cd <klasör>`: `chdir`, shell'in kendi içinde. Ayrı program olsaydı yalnızca kopyanın klasörü
+  değişirdi. Yeni shell hep `/`'de başlar, klasörü `init`'ten alır.
 - `exit` shell'i bitirir (`init` yenisini açar), `shutdown` kapatır, `restart` yeniden başlatır.
-  Başka komutun parçaları yazılır (`Command:`, `Parameter 1:`), 2.4'te program çalıştırmaya dönecek.
+- Başka her komut program olarak çalışır: `fork` + `execvp`, shell `waitpid` ile bekler. PATH tanımlı
+  değil; `execvp` o zaman `/bin` ve `/usr/bin`'e bakar. Program yoksa kopya `_exit(1)` ile biter.
+  Sonuç kodu şimdilik kullanılmıyor.
 - Satır `strtok` ile boşluklardan `args`'a bölünür: `args[0]` komut, sonu `NULL` (`exec`'in istediği
   biçim). En fazla 15 kelime, fazlası sessizce atılır. Tırnak desteklenmiyor. 127 byte'tan uzun
   satırın kalanı ayrı komut gibi okunur.
