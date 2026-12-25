@@ -4,9 +4,9 @@ Claude için: ne nerede, neden öyle. Bir şeyi değiştirmeden önce burası ok
 da bir karar değişince ilgili yer güncellenir. Kullanıcıya anlatım `README.md` ve `roadmap.md`'de,
 genel kurallar kökteki `PLEAOS.md`'de.
 
-Son güncelleme: 25.12.2026
+Son güncelleme: 26.12.2026
 
-**Durum:** 2.4 bitti. Sıradaki: 2.5 (`ls`, `cat`, `echo`).
+**Durum:** 2.5 bitti. Sıradaki: 2.6 (`Ctrl+C` yalnızca çalışan programı durdursun).
 
 ## Kararlar
 
@@ -53,12 +53,21 @@ Her dosyanın başında ne yaptığını anlatan bir özet, adından anlaşılma
 - Başka her komut program olarak çalışır: `fork` + `execvp`, shell `waitpid` ile bekler. PATH tanımlı
   değil; `execvp` o zaman `/bin` ve `/usr/bin`'e bakar. Program yoksa kopya `_exit(1)` ile biter.
   Sonuç kodu şimdilik kullanılmıyor.
-- Satır `strtok` ile boşluklardan `args`'a bölünür: `args[0]` komut, sonu `NULL` (`exec`'in istediği
-  biçim). En fazla 15 kelime, fazlası sessizce atılır. Tırnak desteklenmiyor. 127 byte'tan uzun
+- `split_line(line, args)`: satırı yerinde böler (`from` okur, `to` yazar), `"` içindeki boşluk kelimeyi
+  bitirmez, tırnaklar silinir. `'` ve `\` desteklenmiyor, kapanmayan tırnak satır sonuna kadar sürer. `args[0]` komut, sonu `NULL` (`exec`'in istediği
+  biçim). En fazla 15 kelime, fazlası sessizce atılır. 127 byte'tan uzun
   satırın kalanı ayrı komut gibi okunur.
 - `shut_down(action, message)`: mesajı yazar, `sync`, 1 saniye bekler, `reboot` system call'u.
 - `Ctrl+D` shell'i kapatmaz, yeniden sorar. `Ctrl+C` şimdilik yalnızca `^C` yazar (2.6).
 - Backspace ve yazılanın görünmesi çekirdeğin terminal katmanında (tty), bizim kodumuzda değil.
+
+**`echo.c`**: parametrelerini aralarında birer boşlukla yazar.
+
+**`cat.c`**: verilen dosyanın tamamını `fgets` ile satır satır yazar. Tek dosya alır; yalnızca metin
+dosyaları için (`\0` içeren dosyada satırın kalanı yazılmaz).
+
+**`ls.c`**: klasördeki adları her satıra bir tane yazar, sırasız (`readdir` sırası). Klasör verilmezse
+bulunulan klasör (`.`). Noktayla başlayanlar gizli.
 
 ## Çalıştırma
 
@@ -68,6 +77,10 @@ cevap vermezse `Ctrl+A`, sonra `X`. `Makefile` girintileri Tab olmalı.
 **Yeni program eklemek:** `src/<ad>.c` yaz, `Makefile`'a `build/rootfs/bin/<ad>` kuralını ekle ve
 `initramfs.gz`'nin bağlı olduklarına yaz.
 
+**Hazır program denemek:** `-static` olanı `build/rootfs/bin/`'e kopyala, `build/initramfs.gz`'yi sil,
+`make run`. Mint'in `busybox`'ı böyle çalıştı (25.12.2026). Uzak hedef VS Code, bu yüzden 5. adımda
+Wayland gerekir.
+
 ## Takıldığımız hatalar
 
 | Belirti | Sebep |
@@ -75,4 +88,5 @@ cevap vermezse `Ctrl+A`, sonra `X`. `Makefile` girintileri Tab olmalı.
 | Yazılana cevap gelmiyor | `if`'in `{ }`'i eksik, `continue` her seferinde çalışıyor |
 | Ekranda `shutdown`, shell'e giden `shutd�own` ya da `sjhutdown` | Türkçe harf + Backspace, `IUTF8` kapalıydı |
 | Baştaki boşlukla `  shutdown` çalışmıyor | `args[0]` yerine `line` karşılaştırılmış |
+| `cat /yok` çöküyor (`Segmentation fault`) | `fopen`'dan sonra `file == NULL` yerine `argc`'ye bakılmış |
 | `implicit declaration of function` | Fonksiyon kullanıldığı yerin altında yazılmış |

@@ -1,5 +1,5 @@
-Last updated: 25.12.2026 19:32
+Last updated: 26.12.2026 00:02
 
-Real-OS: The shell can now start programs. Typing the name of a program in /bin runs it, and the shell asks again when it ends. If there is no such program, it says so.
+Real-OS: PleaOS has its first programs of its own: ls lists what is in a folder, cat shows a file and echo writes back what you give it.
 
-Real-OS: Two new commands: help lists the commands, and cd goes to a folder. The folder you are in is shown before every command.
+Real-OS: Words between quotation marks now stay together, so echo "hello   world" keeps its spaces and the marks are not shown.

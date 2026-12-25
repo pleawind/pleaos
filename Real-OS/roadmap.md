@@ -2,13 +2,13 @@
 
 Gerçek PleaOS'ta neredeyiz, sırada ne var. Biten adım burada işaretlenir.
 
-Son güncelleme: 25.12.2026
+Son güncelleme: 26.12.2026
 
 **Şu an:** PleaOS QEMU'da açılıyor, yazdığına cevap veriyor, `shutdown` ve `restart` ile
 kapanıyor. Shell ayrı bir program oldu. Yazılan satır komut ve
 parametrelere ayrılıyor. `help` ve `cd`
-çalışıyor, `/bin`'deki programlar adıyla başlıyor. **1. ana adım ve 2.1-2.4 bitti**, sırada
-**2.5** var.
+çalışıyor, `/bin`'deki programlar adıyla başlıyor. `echo`, `cat` ve
+`ls` yazıldı. **1. ana adım ve 2.1-2.5 bitti**, sırada **2.6** var.
 
 Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
@@ -34,7 +34,11 @@ Hedef: komut yazınca program çalışıyor, bitince yeni komut bekleniyor.
 - [x] **2.2** Yazılan satırı komut ve parametrelere ayırma
 - [x] **2.3** Shell'in kendi komutları: `help`, `cd`, `exit`
 - [x] **2.4** Program çalıştırma: `fork`, `exec`, `wait`
-- [ ] **2.5** Kendi küçük programlarımız: `ls`, `cat`, `echo`
+- [x] **2.5** Kendi küçük programlarımız
+  - [x] `echo`
+  - [x] `cat`
+  - [x] Shell'de tırnak: `echo "merhaba dünya"` tek parametre olsun, tırnaklar yazılmasın
+  - [x] `ls`
 - [ ] **2.6** `Ctrl+C` yalnızca çalışan programı durdursun (signal)
 - [ ] **2.7** Çıktıyı dosyaya ve başka programa verme: `>` ve `|`
 
@@ -76,7 +80,16 @@ Dil: Rust (karar 25.12.2026). init, shell ve küçük programlar C olarak kalır
 - [ ] **5.5** İlk uygulama: Terminal, içinde 2. adımdaki shell
 
 En uzun adım bu. Karar oraya gelince: her şeyi kendimiz mi çizeceğiz, hazır bir grafik sistemi mi
-(Wayland) kullanacağız?
+(Wayland) kullanacağız? VS Code gibi hazır uygulamalar için Wayland gerekir.
+
+## Uzak hedef: hazır uygulamalar
+
+Hedef: başkalarının yazdığı Linux uygulamaları PleaOS'ta çalışıyor. Kolaydan zora:
+
+- [ ] Tek dosyalık hazır bir program: `busybox` (2.5'ten sonra denenebilir)
+- [ ] Ortak kütüphane isteyen bir program: `nano`
+- [ ] Basit bir Wayland penceresi (5. adımdan sonra)
+- [ ] VS Code
 
 ## Sonrası için fikirler
 

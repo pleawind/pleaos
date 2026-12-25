@@ -2,7 +2,7 @@
 
 PleaOS as a real operating system: the Linux kernel at the bottom, PleaOS's own programs on top. The goal is a system that starts on a real computer and has its own desktop.
 
-> **Just started.** For now it runs in QEMU, runs the programs in `/bin` by name; the shell itself is the only one so far. The shell's own commands are `help`, `cd`, `exit`, `shutdown` and `restart`.
+> **Just started.** For now it runs in QEMU, runs the programs in `/bin` by name: `ls`, `cat` and `echo` so far. The shell's own commands are `help`, `cd`, `exit`, `shutdown` and `restart`.
 
 It is also a learning project, built in small steps. The kernel is not ours: Linux takes care of the memory, the processes and the hardware. What runs on it is written here, starting with the very first program.
 
@@ -62,7 +62,10 @@ PleaOS /proc>
 Real-OS/
 ├── src/
 │   ├── init.c         # The first program: mounts /proc, /sys and /dev, starts the shell
-│   └── shell.c        # The shell: reads commands and runs them
+│   ├── shell.c        # The shell: reads commands and runs them
+│   ├── echo.c         # Prints its parameters
+│   ├── cat.c          # Prints a file
+│   └── ls.c           # Lists a folder
 ├── Makefile
 ├── roadmap.md         # What is done and what comes next (in Turkish)
 ├── PLEAOS.md          # Working notes (in Turkish)

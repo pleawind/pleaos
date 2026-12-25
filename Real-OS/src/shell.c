@@ -24,21 +24,64 @@ static void shut_down(int action, const char *message)
         perror("reboot");
 }
 
+/**
+ * Splits the line into words, puts them in args and returns how many there are. A space ends a
+ * word, but not between two " marks; the marks themselves are left out.
+ */
+static int split_line(char *line, char *args[])
+{
+    int count = 0;
+    int in_word = 0;
+    int in_quotes = 0;
+    char *to = line;
+
+    for (char *from = line; *from != '\0'; from++) {
+        if (*from == ' ' && !in_quotes) {
+            if (in_word) {
+                *to = '\0';
+                to++;
+                in_word = 0;
+            }
+            continue;
+        }
+
+        if (!in_word) {
+            if (count == 15)
+                break;
+
+            args[count] = to;
+            count++;
+            in_word = 1;
+        }
+
+        if (*from == '"') {
+            in_quotes = !in_quotes;
+        } else {
+            *to = *from;
+            to++;
+        }
+    }
+
+    *to = '\0';
+    args[count] = NULL;
+    return count;
+}
+
 int main(void)
 {
     char line[128];
 
     printf("Shell started. My PID is %d\n", getpid());
 
-    /* Ask, read a line, answer. */
+    /* Ask, read a line, run it. */
     while (1) {
         char folder[256];
 
         if (getcwd(folder, sizeof(folder)) == NULL)
             strcpy(folder, "?");
 
+        /* The prompt has no line end, so without fflush it could stay in the buffer unseen. */
         printf("PleaOS %s> ", folder);
-
         fflush(stdout);
 
         /* Ctrl+D ends the input; clear that and ask again. */
@@ -47,20 +90,12 @@ int main(void)
             continue;
         }
 
+        /* fgets keeps the Enter at the end of the line; cut it off. */
         line[strcspn(line, "\n")] = '\0';
 
         /* The command is args[0], its parameters follow, NULL marks the end. */
         char *args[16];
-        int count = 0;
-        char *part = strtok(line, " ");
-
-        while (part != NULL && count < 15) {
-            args[count] = part;
-            count++;
-            part = strtok(NULL, " ");
-        }
-
-        args[count] = NULL;
+        int count = split_line(line, args);
 
         /* Nothing was typed, or only spaces. */
         if (count == 0)
@@ -73,6 +108,7 @@ int main(void)
         else if (strcmp(args[0], "restart") == 0)
             shut_down(RB_AUTOBOOT, "The system is restarting...");
         else if (strcmp(args[0], "cd") == 0) {
+            /* Must run in the shell itself: a program could only change its own folder. */
             if (count < 2)
                 printf("Write a folder after cd, for example: cd /proc\n");
             else if (chdir(args[1]) != 0)
