@@ -38,15 +38,16 @@ static void print_first_line(const char *path)
     fclose(file);
 }
 
-/** Saves what is waiting to be written, then turns the computer off or restarts it. */
-static void shut_down(int action)
+/** Tells the user, saves what is waiting to be written, then turns off or restarts. */
+static void shut_down(int action, const char *message)
 {
+    printf("%s\n", message);
     sync();
+    sleep(1);
 
     if (reboot(action) != 0)
         perror("reboot");
 }
-
 
 int main(void)
 {
@@ -75,9 +76,9 @@ int main(void)
         line[strcspn(line, "\n")] = '\0';
 
         if (strcmp(line, "shutdown") == 0)
-            shut_down(RB_POWER_OFF);
+            shut_down(RB_POWER_OFF, "The system is shutting down...");
         else if (strcmp(line, "restart") == 0)
-            shut_down(RB_AUTOBOOT);
+            shut_down(RB_AUTOBOOT, "The system is restarting...");
         else
             printf("You wrote %s\n", line);
     }
