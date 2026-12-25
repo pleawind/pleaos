@@ -1,3 +1,3 @@
-Last updated: 22.12.2026 21:39
+Last updated: 25.12.2026 13:59
 
-Web simulation notes: The web simulation now has its own Turkish notes file (Web-Simulation/PLEAOS.md), like Real-OS does. The main PLEAOS.md keeps the shared rules and the Unity part, and points to it. Nothing changes in the simulations themselves.
+Real-OS: The real PleaOS will continue on the Linux kernel, so that it can run on real computers. The kernel written from scratch was taken out of the folder list; it is finished as a learning project and stays available under the Git tag real-os-from-scratch.

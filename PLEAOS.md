@@ -11,7 +11,6 @@ Son güncelleme: 22.12.2026
 | --- | --- | --- |
 | `Unity-Simulation/` | Asıl PleaOS: Unity 6000.5.3f1 projesi | Geliştiriliyor |
 | `Web-Simulation/frontend/` | Tarayıcıdaki PleaOS: Angular 22 | Geçici olarak askıda, ama vitrin olarak yayında (Vercel) |
-| `Real-OS/` | Gerçek işletim sistemi: 32-bit x86, C + Assembly | Öğrenme projesi, başlangıçta |
 
 Kökteki dosyalar:
 
@@ -34,17 +33,20 @@ Kökteki dosyalar:
 
 ## Real-OS
 
-Amaç öğrenmek: kodu kullanıcı kendisi yazar, Claude öğretmen gibi adım adım anlatır, kontrol
-eder ve sorular sorar. Kod tek seferde verilmez; adım çalışmadan sonrakine geçilmez.
+Gerçek bilgisayarda açılan PleaOS. Claude öğretmen gibi adım adım anlatır, kontrol eder; adım
+çalışmadan sonrakine geçilmez.
 
 **Anlatım biçimi** (kullanıcının isteği, 22.12.2026): Büyük blokları açıklamadan yapıştırtmak da,
 "kendin yaz" deyip yalnız bırakmak da olmuyor. Kod küçük parçalar hâlinde, her parça doğrudan ve
 sade açıklanarak, sayılarla örneklenerek verilir.
 
-- **`Real-OS/PLEAOS.md`**: kararlar, dosyalar, fonksiyonlar, çalıştırma. Real-OS'ta bir şey
-  değiştirmeden önce orası okunur.
-- **`Real-OS/progress.md`**: yol haritası, biten ve sıradaki adımlar, bilinen eksikler;
-  İngilizce ve Türkçe. Her adımda iki dilde de güncellenir.
+- **Karar (25.12.2026): Linux çekirdeği üzerine kurulacak.** Sıfırdan kernel'de her donanım için
+  sürücü yazmak gerekirdi; Linux bunları hazır getiriyor. Henüz klasörü ve kodu yok.
+- **Çekirdeğin kaynağı repoya konmaz** (on binlerce dosya); nereden indirileceği yazılır.
+- **Yol haritası:** 1) QEMU'da Linux çekirdeği + kendi `init`'imiz 2) basit shell 3) kendi
+  ayarlarımızla derlenen çekirdek 4) açılabilir imaj, USB'den gerçek bilgisayar 5) masaüstü.
+- **Sıfırdan yazılan kernel** (C + Assembly, kendi bootloader'ı) `real-os-from-scratch` etiketinde
+  duruyor; notları orada `Real-OS/PLEAOS.md` ve `Real-OS/progress.md`.
 
 ## Unity simülasyonu
 

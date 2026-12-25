@@ -14,23 +14,15 @@ Each folder in this repository is a separate implementation of PleaOS.
 | --- | --- | --- |
 | [`Unity-Simulation/`](Unity-Simulation/README.md) | Unity 6 (C#) | In development |
 | [`Web-Simulation/`](Web-Simulation/README.md) | Angular | Suspended Temporarily |
-| [`Real-OS/`](Real-OS/progress.md) | None: C and Assembly, runs without another OS | In development, early stage |
 
 ## Real OS
 
-`Real-OS/` is PleaOS as a real operating system: it runs directly on the computer (bare metal, 32-bit x86), without Windows or Linux underneath. It is a learning project written from scratch in C and Assembly, and it is at an early stage. For now it runs in QEMU:
+PleaOS is also planned as a real operating system that starts on a computer, built on the Linux kernel so that it can run on real hardware. Work on it is about to begin.
 
-- **Bootloader:** its own; the BIOS starts it from the disk, it loads the kernel, switches the CPU to 32-bit mode and hands over
-- **Start:** the kernel sets up its own stack and moves from Assembly to C
-- **Screen:** colored text and numbers, centered titles, long lines that wrap, and scrolling when the screen is full
-- **Serial port:** messages that show up in the terminal that started QEMU
-- **Debugging:** `make debug` starts the kernel paused, ready for GDB
-
-Interrupts come next. What is done and what is planned is in [`progress.md`](Real-OS/progress.md) (English and Turkish); how it works inside is in [`PLEAOS.md`](Real-OS/PLEAOS.md) (Turkish).
-
-Running it needs `nasm`, `gcc`, `ld` (binutils), `make` and QEMU:
+Before that came a small kernel written from scratch in C and Assembly (32-bit x86), to learn how an operating system starts: its own bootloader, the switch to 32-bit mode, text output with scrolling, serial messages and debugging with GDB. It runs in QEMU and is kept under the Git tag `real-os-from-scratch`:
 
 ```bash
+git switch --detach real-os-from-scratch
 cd Real-OS/boot
 make run
 ```
