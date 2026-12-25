@@ -1,5 +1,3 @@
-Last updated: 25.12.2026 15:47
+Last updated: 25.12.2026 16:39
 
-Real-OS: PleaOS now reads what is typed and answers by writing it back. It is built and started with a single command, make run.
-
-Real-OS folders: The code, the build output and the Linux kernel are now in separate folders, and Real-OS has its own README that explains how to run it.
+Real-OS: PleaOS now has its first two commands: shutdown turns it off and restart starts it again. When it starts it also shows the version of the Linux kernel and how much memory there is.

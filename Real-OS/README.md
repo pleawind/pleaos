@@ -2,7 +2,7 @@
 
 PleaOS as a real operating system: the Linux kernel at the bottom, PleaOS's own programs on top. The goal is a system that starts on a real computer and has its own desktop.
 
-> **Just started.** For now it runs in QEMU, reads what is typed and writes it back. There are no commands yet.
+> **Just started.** For now it runs in QEMU, reads what is typed and writes it back. The only commands are `shutdown` and `restart`.
 
 It is also a learning project, built in small steps. The kernel is not ours: Linux takes care of the memory, the processes and the hardware. What runs on it is written here, starting with the very first program.
 
@@ -35,11 +35,13 @@ After a few seconds it answers in the terminal:
 
 ```text
 Hello from PleaOS! My PID is 1
+Linux version 7.0.0-56-generic ...
+MemTotal:         464724 kB
 PleaOS> hello
 You wrote hello
 ```
 
-To leave QEMU, press `Ctrl+A`, then `X`.
+`shutdown` turns PleaOS off and closes QEMU. If it does not answer, press `Ctrl+A`, then `X`.
 
 | Command | What it does |
 | --- | --- |
@@ -57,7 +59,7 @@ To leave QEMU, press `Ctrl+A`, then `X`.
 ```text
 Real-OS/
 ├── src/
-│   └── init.c         # The first program: greets, reads a line, answers
+│   └── init.c         # The first program: mounts /proc, /sys and /dev, reads a line, answers
 ├── Makefile
 ├── roadmap.md         # What is done and what comes next (in Turkish)
 ├── PLEAOS.md          # Working notes (in Turkish)
@@ -70,7 +72,7 @@ Real-OS/
 
 ## Roadmap
 
-- [ ] **1. The Linux kernel and our own `init`** (in progress)
+- [x] **1. The Linux kernel and our own `init`**
 - [ ] **2. A simple shell:** running programs, `ls`, `cat`, `>` and `|`
 - [ ] **3. Our own kernel build:** Linux compiled with our settings, and a small kernel module
 - [ ] **4. A real computer:** a disk image that starts from a USB stick and keeps its files

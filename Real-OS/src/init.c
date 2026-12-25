@@ -7,12 +7,59 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+
+/** Creates the folder and attaches one of the kernel's file systems to it. */
+static void mount_fs(const char *type, const char *path)
+{
+    mkdir(path, 0755);
+
+    if (mount(type, path, type, 0, NULL) != 0)
+        perror(path);
+}
+
+
+/** Prints the first line of a file. */
+static void print_first_line(const char *path)
+{
+    char text[256];
+    FILE *file = fopen(path, "r");
+
+    if (file == NULL) {
+        perror(path);
+        return;
+    }
+
+    if (fgets(text, sizeof(text), file) != NULL)
+        printf("%s", text);
+
+    fclose(file);
+}
+
+/** Saves what is waiting to be written, then turns the computer off or restarts it. */
+static void shut_down(int action)
+{
+    sync();
+
+    if (reboot(action) != 0)
+        perror("reboot");
+}
+
 
 int main(void)
 {
     char line[128];
 
     printf("Hello from PleaOS! My PID is %d\n", getpid());
+
+    mount_fs("proc", "/proc");
+    mount_fs("sysfs", "/sys");
+    mount_fs("devtmpfs", "/dev");
+
+    print_first_line("/proc/version");
+    print_first_line("/proc/meminfo");
 
     /* Ask, read a line, answer. Never ends. */
     while (1) {
@@ -26,6 +73,12 @@ int main(void)
         }
 
         line[strcspn(line, "\n")] = '\0';
-        printf("You wrote %s\n", line);
+
+        if (strcmp(line, "shutdown") == 0)
+            shut_down(RB_POWER_OFF);
+        else if (strcmp(line, "restart") == 0)
+            shut_down(RB_AUTOBOOT);
+        else
+            printf("You wrote %s\n", line);
     }
 }

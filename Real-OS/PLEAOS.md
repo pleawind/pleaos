@@ -7,8 +7,9 @@ Son güncelleme: 25.12.2026
 
 ## Durum
 
-- Son biten: 1.4 + klasör düzeni. Sıradaki: 1.5 (`/proc`, `/sys`, `/dev` bağlama).
-- Kod: `src/init.c`, PID 1. `PleaOS> ` sorar, `fgets` ile satır okur, geri yazar. Komut yok.
+- Son biten: 1.6 (1. ana adım tamam). Sıradaki: 2.1 (shell ayrı program, `init` başlatıyor).
+- Kod: `src/init.c`, PID 1. `PleaOS> ` sorar, `fgets` ile satır okur, geri yazar. Komutlar: `shutdown`,
+  `restart`; shell'e geçince oraya taşınacak.
 
 ## Yapılanlar
 
@@ -18,6 +19,10 @@ Son güncelleme: 25.12.2026
   hep çalışıyordu.
 - **1.4** `Makefile` (`make run`, `make clean`).
 - Klasör düzeni: `src/`, `build/`, `kernel/`.
+- **1.5** `mount_fs` ile `/proc`, `/sys`, `/dev`; `print_first_line` ile çekirdek sürümü ve bellek.
+  Takılınan yer: fonksiyonlar `main`'in altına yazılmıştı (implicit declaration).
+- **1.6** `shut_down`: `sync` + `reboot(RB_POWER_OFF / RB_AUTOBOOT)`; komutlar `strcmp` ile.
+  Adları kullanıcı seçti: `shutdown`, `restart`.
 
 ## Kararlar
 

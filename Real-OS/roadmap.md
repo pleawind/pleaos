@@ -4,8 +4,8 @@ Gerçek PleaOS'ta neredeyiz, sırada ne var. Biten adım burada işaretlenir.
 
 Son güncelleme: 25.12.2026
 
-**Şu an:** PleaOS QEMU'da açılıyor, yazdığını okuyup cevap veriyor. 1. adımın 6 parçasından 4'ü
-bitti, sırada **1.5** var.
+**Şu an:** PleaOS QEMU'da açılıyor, yazdığına cevap veriyor, `shutdown` ve `restart` ile
+kapanıyor. **1. ana adım bitti**, sırada **2.1** var.
 
 Bir adım çalışmadan sonrakine geçilmez; ileriki adımların
 ayrıntısı oraya gelince değişebilir.
@@ -18,8 +18,8 @@ Hedef: PleaOS açılıyor, yazılana cevap veriyor, düzgün kapanıyor.
 - [x] **1.2** `initramfs.gz`: aynı program QEMU'da PID 1 olarak çalıştı
 - [x] **1.3** Klavyeden satır okuma ve cevap verme
 - [x] **1.4** `Makefile`: `make run`, `make clean`; dosyalar `src/`, `build/`, `kernel/` olarak ayrıldı
-- [ ] **1.5** `/proc`, `/sys` ve `/dev`'i bağlama (`mount`)
-- [ ] **1.6** Bilgisayarı kapatma ve yeniden başlatma (`reboot` system call'u)
+- [x] **1.5** `/proc`, `/sys` ve `/dev`'i bağlama (`mount`)
+- [x] **1.6** Bilgisayarı kapatma ve yeniden başlatma (`reboot` system call'u)
 
 Öğrenilen: kernel space / user space, system call, PID 1, initramfs.
 
